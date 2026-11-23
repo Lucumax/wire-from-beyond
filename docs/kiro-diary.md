@@ -20,3 +20,12 @@ Running log kept by the agent. Credits: not visible to the agent in this session
 - Test run: node skills/payment-checks/scripts/check-preservation.test.mjs. Result: 6 passed, 0 failed (good data, no change, (a) deleted path, (b) value changed outside the list, (c) amount as a JSON number, and an extra added path).
 - Surprise: none.
 - Commit: 2026-11-23 16:04:29 -0500 b0a88a7.
+
+## 2026-11-23 16:16, Part 3: wire-core spec
+
+- Read C:\Walter\100 day plan\AI Agents\kiroween-seance\prep\01_SPEC_wire-core_PASTE.md (asked for in the chat). No other outside file read.
+- Wrote .kiro/specs/wire-core/requirements.md, design.md and tasks.md. No app code.
+- Surprise: I read the whole prepared file at once, so the step A draft was not blind to REQUIREMENTS B. I kept the prepared R numbers from the start and listed the step B additions at the end of requirements.md.
+- Gaps found: (1) the IBAN or Othr/Id account rule is not in mapping.md; design.md proposes rule account-iban-or-other. (2) LOCKED_STRINGS.md (LS-01 to LS-20, banned phrases) is not in this workspace. (3) The prepared tasks assume the UI lives in a second spec (wire-desk), so UI-facing requirements are scoped to "core supplies the text".
+- Credits: not visible to the agent.
+- Stopped for Walter's approval before task 1.
