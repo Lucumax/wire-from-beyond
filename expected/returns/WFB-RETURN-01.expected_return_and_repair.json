@@ -1,0 +1,57 @@
+{
+  "_note": "Written by hand from the MT103 text in fixtures/mt103/F04_address_no_country.txt. Independent of the mapper and of the production parser. Synthetic. Read-only for the agent. K5 (Nov 22): every path is now written in full from CdtTrfTxInf or GrpHdr (Codex audit A3, mixed prefixes); values unchanged.",
+  "_pathModel": "A leaf path is the element names from GrpHdr or CdtTrfTxInf down to the leaf, joined by '/'. A repeated element carries its index within elements of the same name, counted from 0 (AdrLine[0], AdrLine[1]). An attribute is '/@Name'. Inserting TwnNm or Ctry before the AdrLine elements does not change any AdrLine index. Element order is checked only against the schema order in steering mapping.md, never by position among siblings.",
+  "_clock": "The tests inject the instant 2026-11-02T09:00:00Z. CreDtTm must equal it.",
+  "_denominator": "Compared = every leaf path present before OR after the repair. A path present only after the repair counts as changed (added). Changed + unchanged = compared. For this case: 29 compared, 2 changed, 27 unchanged.",
+  "case": "WFB-RETURN-01",
+  "caseLabel": "returned: no town or country",
+  "simulatedReceiverRule": "Made-up demonstration rule: the beneficiary postal address must carry a town and a country in their own fields. Not any real bank's or network's rule.",
+  "expectedReturn": {
+    "outcome": "RETURNED",
+    "reasonText": "Returned: beneficiary address incomplete (made-up example)",
+    "failedPaths": ["CdtTrfTxInf/Cdtr/PstlAdr/TwnNm", "CdtTrfTxInf/Cdtr/PstlAdr/Ctry"],
+    "reasonCode": null,
+    "reasonCodeNote": "[VERIFY] No code is shown in the product until a person has checked it against the ISO external code list. Illustrative codes seen in secondary sources, not confirmed: RR03, BE04."
+  },
+  "expectedFindings": [
+    {"item": "town", "kind": "IN_MESSAGE_NOT_IN_OWN_FIELD", "sourceLineNumber": 13, "sourceText": "4000-001 PORTO", "candidateText": "PORTO", "note": "Kept as free text in an address line. The translation could not find the town and put it in its own field. The line matches the recognised pattern: a leading postcode token, one space, then letters and spaces only."},
+    {"item": "country", "kind": "NEVER_SUPPLIED", "sourceLineNumber": null, "hint": "The account number on the :59: line starts with PT. A hint only, never a fact."}
+  ],
+  "repairAllowlist": ["CdtTrfTxInf/Cdtr/PstlAdr/TwnNm", "CdtTrfTxInf/Cdtr/PstlAdr/Ctry"],
+  "personChoices": {"CdtTrfTxInf/Cdtr/PstlAdr/Ctry": "PT", "CdtTrfTxInf/Cdtr/PstlAdr/TwnNm": "Porto"},
+  "personChoiceProvenance": {"class": "set-by-person", "townSource": "place-name list entry Porto, PT", "townValueRule": "The stored town is the place list's name field exactly as the list gives it (Porto), not the message text (PORTO)."},
+  "expectedAfterRepair": {
+    "receiverOutcome": "ACCEPTED_BY_SIMULATED_CHECK",
+    "counts": {"compared": 29, "changed": 2, "unchanged": 27},
+    "changedPaths": {"CdtTrfTxInf/Cdtr/PstlAdr/TwnNm": "Porto", "CdtTrfTxInf/Cdtr/PstlAdr/Ctry": "PT"},
+    "unchangedValues": {
+      "GrpHdr/MsgId": "WFB-RETURN-01",
+      "GrpHdr/CreDtTm": "2026-11-02T09:00:00Z",
+      "GrpHdr/NbOfTxs": "1",
+      "GrpHdr/SttlmInf/SttlmMtd": "INDA",
+      "CdtTrfTxInf/PmtId/InstrId": "WFB-RETURN-01",
+      "CdtTrfTxInf/PmtId/EndToEndId": "NOTPROVIDED",
+      "CdtTrfTxInf/PmtId/UETR": "36f675cc-81e7-4ef5-a8e2-5d940ed90475",
+      "CdtTrfTxInf/IntrBkSttlmAmt": "310.00",
+      "CdtTrfTxInf/IntrBkSttlmAmt/@Ccy": "USD",
+      "CdtTrfTxInf/IntrBkSttlmDt": "2026-11-05",
+      "CdtTrfTxInf/InstdAmt": "310.00",
+      "CdtTrfTxInf/InstdAmt/@Ccy": "USD",
+      "CdtTrfTxInf/ChrgBr": "SHAR",
+      "CdtTrfTxInf/InstgAgt/FinInstnId/BICFI": "GRVYUS30XXX",
+      "CdtTrfTxInf/InstdAgt/FinInstnId/BICFI": "CRPTPTP0XXX",
+      "CdtTrfTxInf/Dbtr/Nm": "MORTIMER GRAVE",
+      "CdtTrfTxInf/Dbtr/PstlAdr/TwnNm": "NEW YORK",
+      "CdtTrfTxInf/Dbtr/PstlAdr/Ctry": "US",
+      "CdtTrfTxInf/Dbtr/PstlAdr/AdrLine[0]": "1 CRYPT LANE",
+      "CdtTrfTxInf/DbtrAcct/Id/Othr/Id": "987654321",
+      "CdtTrfTxInf/DbtrAgt/FinInstnId/BICFI": "GRVYUS30XXX",
+      "CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI": "CRPTPTP0XXX",
+      "CdtTrfTxInf/Cdtr/Nm": "ALBERTO DAS ALMAS",
+      "CdtTrfTxInf/Cdtr/PstlAdr/AdrLine[0]": "RUA DAS FLORES 12",
+      "CdtTrfTxInf/Cdtr/PstlAdr/AdrLine[1]": "4000-001 PORTO",
+      "CdtTrfTxInf/CdtrAcct/Id/IBAN": "PT21999999990001234567890",
+      "CdtTrfTxInf/RmtInf/Ustrd": "INVOICE 2026-119"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "_note": "Hand-written. F07 is the refused case: the translator stops, so there is no translated message, no simulated return and no repair.",
+  "case": "WFB-REFUSED-01",
+  "caseLabel": "refused: a charges line the app does not read",
+  "expectedStop": {
+    "limitation": "BEN needs :71F:, outside the core subset",
+    "namesLine": 16,
+    "namesTag": ":71A:",
+    "coreOnlyOffered": false,
+    "xmlProduced": false,
+    "returnSimulated": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "_note": "Written by hand from fixtures/mt103/F08_address_never_supplied.txt. Independent of the mapper. Synthetic. Read-only for the agent. K5 (Nov 22): paths written in full (Codex audit A3). The full unchanged-values list for this case is in WFB-ABSENT-01.expected_after_country_only.json.",
+  "case": "WFB-ABSENT-01",
+  "caseLabel": "returned: the town was never supplied",
+  "expectedReturn": {
+    "outcome": "RETURNED",
+    "reasonText": "Returned: beneficiary address incomplete (made-up example)",
+    "failedPaths": ["CdtTrfTxInf/Cdtr/PstlAdr/TwnNm", "CdtTrfTxInf/Cdtr/PstlAdr/Ctry"],
+    "reasonCode": null,
+    "reasonCodeNote": "[VERIFY] Not shown until checked."
+  },
+  "expectedFindings": [
+    {"item": "town", "kind": "NEVER_SUPPLIED", "sourceLineNumber": null, "note": "No line in the message names a town. There is nothing to restore and nothing to match against the place list."},
+    {"item": "country", "kind": "NEVER_SUPPLIED", "sourceLineNumber": null, "hint": "The account number on the :59: line starts with PT. A hint only, never a fact."}
+  ],
+  "expectedTownCandidates": [],
+  "repairAllowlist": ["CdtTrfTxInf/Cdtr/PstlAdr/TwnNm", "CdtTrfTxInf/Cdtr/PstlAdr/Ctry"],
+  "expectedAfterPersonChoosesCountryOnly": {
+    "personChoices": {"CdtTrfTxInf/Cdtr/PstlAdr/Ctry": "PT"},
+    "receiverOutcome": "RETURNED",
+    "failedPaths": ["CdtTrfTxInf/Cdtr/PstlAdr/TwnNm"],
+    "townStatus": "left unresolved",
+    "note": "The app does not guess the town. The only next step is to ask the sender."
+  }
+}
