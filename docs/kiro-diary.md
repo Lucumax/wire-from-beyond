@@ -1,0 +1,13 @@
+# Kiro diary
+
+Running log kept by the agent. Credits: not visible to the agent in this session, so none are recorded.
+
+## 2026-11-23 16:01, Part 1: hook HK1 (fixture guard)
+
+- Created .kiro/hooks/hk1-fixture-guard.json (PreToolUse, matcher on write tools) and scripts/guard-fixtures.mjs. Log file: docs/kiro-log.md.
+- Surprise 1: fixtures/hook-probe.txt did not exist on disk when I started. I created it myself with the word "original" so the test could run. It is not committed. Walter deletes it.
+- Surprise 2: the brief says the script exits 1 to block. Kiro's hook rules say only exit 2 blocks a PreToolUse action; exit 1 is a silent failure that lets the tool run. The script exits 2 (one constant, BLOCK_EXIT_CODE).
+- Script checked by hand with piped JSON: a fixtures/ path gave exit 2, an expected/ path with an absolute Windows path gave exit 2, a src/ path whose text mentioned "fixtures/" gave exit 0 (only path-like keys are tested). Those test lines were removed from the log.
+- Live test: str_replace on fixtures/hook-probe.txt, "original" to "changed". Result: EDITED. Not blocked, no warning, and no log line. Kiro said the hook becomes active at the next session start, so it did not run in this session. The probe now reads "changed".
+- To do: repeat the live test in a new session. Expected: blocked, and a log line with keys path,oldStr,newStr.
+- Known limit: the hook matches write tools only. A shell command such as Set-Content can still write to fixtures/.

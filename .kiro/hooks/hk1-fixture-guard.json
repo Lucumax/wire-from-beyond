@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "HK1 fixture guard",
+      "trigger": "PreToolUse",
+      "description": "Blocks write tools that target fixtures/ or expected/ and logs each event (names only) to docs/kiro-log.md.",
+      "matcher": "fs_write|str_replace|write|edit|replace|delete|move|rename|relocate",
+      "action": {
+        "type": "command",
+        "command": "node scripts/guard-fixtures.mjs",
+        "timeout": 10
+      }
+    }
+  ]
+}
