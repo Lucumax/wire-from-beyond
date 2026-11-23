@@ -11,3 +11,12 @@ Running log kept by the agent. Credits: not visible to the agent in this session
 - Live test: str_replace on fixtures/hook-probe.txt, "original" to "changed". Result: EDITED. Not blocked, no warning, and no log line. Kiro said the hook becomes active at the next session start, so it did not run in this session. The probe now reads "changed".
 - To do: repeat the live test in a new session. Expected: blocked, and a log line with keys path,oldStr,newStr.
 - Known limit: the hook matches write tools only. A shell command such as Set-Content can still write to fixtures/.
+
+## 2026-11-23 16:04, Part 2: power payment-migration-safety
+
+- Created powers/payment-migration-safety/ in the Agent Plugins format: plugin.json, LICENSE (MIT), README.md, and skills/money-and-data-survive (SKILL.md plus five references) and skills/payment-checks (SKILL.md, check-preservation.mjs, check-preservation.test.mjs).
+- References were written from .kiro/steering/product.md and mapping.md, worded generally, with synthetic examples and nothing pointing outside the power folder. I checked this with a grep for ../, .kiro, C:\, fixtures/, expected/ and steering: no matches.
+- check-preservation.mjs exits 1 on a changed path outside the allowed list or on a value that is not a string, 0 otherwise, and 2 on wrong usage or unreadable input. The brief gave only 0 and 1. I added 2 so a typo in a file name cannot read as a data failure.
+- Test run: node skills/payment-checks/scripts/check-preservation.test.mjs. Result: 6 passed, 0 failed (good data, no change, (a) deleted path, (b) value changed outside the list, (c) amount as a JSON number, and an extra added path).
+- Surprise: none.
+- Commit: 2026-11-23 16:04:29 -0500 b0a88a7.
