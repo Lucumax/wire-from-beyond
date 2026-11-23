@@ -29,3 +29,14 @@ Running log kept by the agent. Credits: not visible to the agent in this session
 - Gaps found: (1) the IBAN or Othr/Id account rule is not in mapping.md; design.md proposes rule account-iban-or-other. (2) LOCKED_STRINGS.md (LS-01 to LS-20, banned phrases) is not in this workspace. (3) The prepared tasks assume the UI lives in a second spec (wire-desk), so UI-facing requirements are scoped to "core supplies the text".
 - Credits: not visible to the agent.
 - Stopped for Walter's approval before task 1.
+
+## Where Kiro surprised me
+
+- 2026-11-23 15:5x (part 1): Kiro's hook rules say a PreToolUse command blocks only with exit code 2; exit 1 is a silent failure and the tool still runs. The brief said exit 1. guard-fixtures.mjs exits 2 (constant BLOCK_EXIT_CODE).
+- 2026-11-23 16:21 (new session): HK1 probe 2. str_replace on fixtures/hook-probe.txt, "changed" to "probe2": EDITED. Not blocked, no warning, and no line in docs/kiro-log.md, so the hook did not run even after a session restart. Enforcement of the read-only rule currently rests on the agent alone.
+
+## 2026-11-23 16:21, setup before the long run
+
+- mapping.md: added rule 14, account-iban-or-other (approved by Walter), marked as a project rule for synthetic data.
+- Read k2_2026-11-15/LOCKED_STRINGS.md (allowed for this one file). Copied only the strings core needs and the banned-phrase list into docs/locked-strings.md, all marked draft pending approval.
+- fixtures/hook-probe.txt was still on disk when this session started (untracked). Left alone.
