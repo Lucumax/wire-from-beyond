@@ -1,0 +1,14 @@
+{
+  "_note": "SHA-256 of each named fixture and expected file, recorded 2026-11-23 from the committed files. A5 (R29). Update only when Walter changes a file by hand.",
+  "files": {
+    "expected/returns/WFB-ABSENT-01.expected_after_country_only.json": "2dc09b87c127762b32eefb48c09157c522a1c5447411305304a8976baff9956c",
+    "expected/returns/WFB-ABSENT-01.expected_return_and_repair.json": "1caeee6e3c292228f340fb655bdfae405ab2f62966a45131c0c62b2efedcc1f1",
+    "expected/returns/WFB-REFUSED-01.expected_stop.json": "300d70c7ab8f8154b5494e182c71fa442c79310391d91347c9ed0ff582a49b59",
+    "expected/returns/WFB-RETURN-01.expected_return_and_repair.json": "6580b9348ef9a1b954d6115baabcf1b14cb0b77d7348da9c264805ddb63e72c9",
+    "fixtures/mt103/F01_basic_sha.txt": "e601874f2704ba2bf3e370cf117596ec0b0aa859e34a421665027c7cd985e9ab",
+    "fixtures/mt103/F04_address_no_country.txt": "69f62c31bc19be5f391516cc9eebcbd1b2ae809216931c77b6d83578a68c8e9c",
+    "fixtures/mt103/F06_missing_32A.txt": "05734122e5fe0263812de256f9eb6f5eee363e3a2480619d7d3aed0b00209a26",
+    "fixtures/mt103/F07_ben_without_71F.txt": "a28fd8a30c4da8c1eda22e6ef1f6327920ec0ee4ba33bf7ce5f0785a72bf5e4b",
+    "fixtures/mt103/F08_address_never_supplied.txt": "e70c7ddbc1d8471e7cf71d6a77a557325bed8e397c71095d896a9a81dbcf5e3e"
+  }
+}

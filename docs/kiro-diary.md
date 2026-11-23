@@ -40,3 +40,8 @@ Running log kept by the agent. Credits: not visible to the agent in this session
 - mapping.md: added rule 14, account-iban-or-other (approved by Walter), marked as a project rule for synthetic data.
 - Read k2_2026-11-15/LOCKED_STRINGS.md (allowed for this one file). Copied only the strings core needs and the banned-phrase list into docs/locked-strings.md, all marked draft pending approval.
 - fixtures/hook-probe.txt was still on disk when this session started (untracked). Left alone.
+
+## Long run: task 1 and task 2 up to 2i
+
+- 16:33, task 1.1: scaffold (React 19.3.1, Vite 8.3.8, TypeScript 7.0.2, Vitest 5.1.1, fast-check 4.11.0). 2 tests passing, tsc clean. Surprise: npm picked TypeScript 7 (the native compiler); tsc --noEmit ran without config changes.
+- 2026-11-23 16:44, task 1.2: A5 manifest, tests/fixture-manifest.json with SHA-256 of the 9 named files (hook-probe.txt not listed). 5 tests passing. Surprise: none.
