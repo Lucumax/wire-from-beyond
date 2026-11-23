@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "payment-migration-safety",
+  "version": "0.1.0",
+  "description": "Helps Kiro write payment-migration code in which money and data cannot silently disappear.",
+  "author": "Walter Guevara",
+  "license": "MIT",
+  "keywords": [
+    "payment migration",
+    "iso 20022",
+    "mt103",
+    "pacs.008",
+    "swift mt",
+    "money precision",
+    "property tests",
+    "returned payment",
+    "address repair"
+  ]
+}
