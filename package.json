@@ -13,7 +13,9 @@
     "test:watch": "vitest",
     "coverage-line": "node scripts/coverage-line.mjs",
     "fit-check": "node scripts/fit-check.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "postbuild": "node scripts/check-dist.mjs",
+    "check-dist": "node scripts/check-dist.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
