@@ -65,6 +65,10 @@ export function Header(props: SectionProps) {
           <i aria-hidden="true" />
           <AboutRun />
           <i aria-hidden="true" />
+          <button type="button" className="quiet-button" aria-expanded={props.state.tableOpen} aria-controls="table-view" onClick={() => dispatch({ type: 'toggleTable' })}>
+            Table view
+          </button>
+          <i aria-hidden="true" />
           <button type="button" className="quiet-button" aria-haspopup="dialog" onClick={() => dispatch({ type: 'openCaseList' })}>
             {UI.changeCase}
           </button>

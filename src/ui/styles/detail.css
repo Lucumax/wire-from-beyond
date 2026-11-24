@@ -1,0 +1,57 @@
+/* Detail dialog and table view. Outside the plain zone. */
+.table-view {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 24px 0;
+  padding: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--brass-line);
+  overflow-wrap: anywhere;
+}
+.table-view .table-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.table-view h3 { margin: 20px 0 8px; color: var(--muted); }
+.table-view .mono, .detail-dialog .mono { font-family: var(--mono); font-size: 13px; }
+.table-view table.all-values { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.table-view .all-values th,
+.table-view .all-values td {
+  font-family: var(--mono);
+  font-size: 13px;
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--brass-line);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  color: var(--ink);
+}
+.table-view .all-values th { color: var(--muted); }
+.table-view .all-values tr.is-changed td { background: rgba(176, 125, 40, 0.16); }
+.table-view .all-values tr.is-fail td { background: var(--fail-bg); color: var(--fail); }
+.table-view .text-button {
+  background: none; border: 0; padding: 2px 0; font: inherit; color: var(--brass);
+  text-decoration: underline; cursor: pointer;
+}
+.table-view .kv { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 16px; margin: 0; }
+.table-view .kv dt { color: var(--muted); margin-top: 8px; }
+.table-view .kv dd { margin: 0; }
+@media (min-width: 640px) {
+  .table-view .kv { grid-template-columns: 14rem minmax(0, 1fr); }
+  .table-view .kv dt { margin-top: 0; }
+}
+
+.detail-dialog {
+  width: min(36rem, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 0;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--brass-line);
+  overflow-wrap: anywhere;
+}
+.detail-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+.detail-dialog .detail-body { padding: 16px 20px; }
+.detail-dialog h2 { margin: 0 0 12px; }
+.detail-dialog dl { margin: 0 0 16px; }
+.detail-dialog dt { color: var(--muted); margin-top: 10px; }
+.detail-dialog dd { margin: 2px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--brass-line); }
