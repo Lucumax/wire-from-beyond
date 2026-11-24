@@ -1,5 +1,4 @@
 import { UI } from '../strings';
-import { LS } from '../../core/strings';
 import type { SectionProps } from './types';
 
 export function Emblem() {
@@ -76,7 +75,6 @@ export function Header(props: SectionProps) {
       </header>
       <div className="subhead">
         <p className="subtitle">{UI.subtitle}</p>
-        <p className="made-up">{LS.madeUpExample}</p>
       </div>
     </>
   );

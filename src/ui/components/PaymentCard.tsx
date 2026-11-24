@@ -1,3 +1,4 @@
+import { plainDate } from '../format';
 import { useReducedMotion } from '../hooks';
 import { cardView } from '../state/selectors';
 import type { SectionProps } from './types';
@@ -36,7 +37,9 @@ export function PaymentCard({ state }: SectionProps) {
         <dl className="payment-meta">
           <div>
             <dt>Value date</dt>
-            <dd data-testid="card-date">{v.valueDate}</dd>
+            <dd data-testid="card-date">
+              <time dateTime={v.valueDate}>{plainDate(v.valueDate)}</time>
+            </dd>
           </div>
           {v.reference !== null && (
             <div>

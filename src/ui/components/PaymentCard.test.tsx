@@ -6,7 +6,8 @@ describe('PaymentCard', () => {
     const { screen, container } = renderApp();
     expect(screen.getByTestId('card-amount')).toHaveTextContent('USD 310.00');
     expect(screen.getByTestId('card-beneficiary')).toHaveTextContent('ALBERTO DAS ALMAS');
-    expect(screen.getByTestId('card-date')).toHaveTextContent('2026-11-05');
+    expect(screen.getByTestId('card-date')).toHaveTextContent('5 Nov 2026');
+    expect(screen.getByTestId('card-date').querySelector('time')).toHaveAttribute('datetime', '2026-11-05');
     expect(screen.getByTestId('card-reference')).toHaveTextContent('INVOICE 2026-119');
     expect(screen.getByTestId('card-reason')).toHaveTextContent('Returned: beneficiary address incomplete (made-up example)');
     const card = container.querySelector('article.ledger') as HTMLElement;

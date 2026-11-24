@@ -24,8 +24,10 @@ export const EVIDENCE_CARDS = [
 export function EvidenceStrip(_props: SectionProps) {
   return (
     <section className="evidence-strip" aria-labelledby="evidence-title">
-      <h2 id="evidence-title">How this check was built</h2>
-      <p className="evidence-line">{UI.provenanceLine}</p>
+      <div className="evidence-head">
+        <h2 id="evidence-title">How this check was built</h2>
+        <p className="evidence-line">{UI.provenanceLine}</p>
+      </div>
       <ul className="evidence-cards">
         {EVIDENCE_CARDS.map((c) => (
           <li key={c.label} className="evidence-card">

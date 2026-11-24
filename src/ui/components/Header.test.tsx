@@ -37,9 +37,11 @@ describe('AboutRun', () => {
     expect(details).toHaveTextContent('The receiving bank here is simulated. Nothing is sent.');
   });
 
-  it('shows the subtitle and Made-up example', () => {
-    const { screen } = renderApp();
+  it('shows the subtitle, and Made-up example once (in the quiet line)', () => {
+    const { screen, container } = renderApp();
     expect(screen.getByText('Repair a returned payment instruction, and check that nothing else changed.')).toBeInTheDocument();
-    expect(screen.getAllByText('Made-up example').length).toBeGreaterThan(0);
+    expect(container.querySelector('.subhead')?.textContent).not.toContain('Made-up example');
+    const main = container.querySelector('main') as HTMLElement;
+    expect(main.textContent?.match(/Made-up example/g)).toHaveLength(1); // the quiet line (the reason text says "made-up example" in lower case)
   });
 });
