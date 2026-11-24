@@ -24,6 +24,14 @@ Every dependency needs a line here: name, version installed, licence, why. Keep 
 | @types/react-dom | 19.3.0 | MIT | React DOM types |
 | @types/node | 26.6.6 | MIT | Node types for tests (`node:fs`, `node:crypto`) |
 | @xmldom/xmldom | 0.9.12 | MIT | test-only XML parser for the F04 read-back (R38a); never imported by `src/` |
+| jsdom | 31.0.1 | MIT | DOM for UI component tests |
+| @testing-library/react | 16.3.3 | MIT | UI component tests |
+| @testing-library/dom | 10.4.2 | MIT | peer of @testing-library/react |
+| @testing-library/user-event | 14.6.13 | MIT | keyboard and pointer in UI tests |
+| @testing-library/jest-dom | 8.0.0 | MIT | DOM matchers in UI tests |
+| playwright-core | 1.65.1 | Apache-2.0 | fit check and screenshots with the installed Microsoft Edge (no browser download) |
+| @fontsource/newsreader | 5.3.0 | OFL-1.1 | self-hosted display and body serif (no Google Fonts request) |
+| @fontsource/courier-prime | 5.3.0 | OFL-1.1 | self-hosted typewriter face for the old message's lines |
 
 ## Data
 

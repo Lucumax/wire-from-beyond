@@ -67,3 +67,7 @@ Running log kept by the agent. Credits: not visible to the agent in this session
 - Wrote .kiro/specs/wire-desk/requirements.md (U1 to U36, EARS), design.md and tasks.md (8 tasks). No UI code.
 - Surprises: (1) the five design PNGs and C3 were not visible to the agent in the chat; the spec works from the mockup HTML and the pick sheet. (2) the mockup loads Google Fonts and types its own data; the spec self-hosts fonts and takes every value from wire-core. (3) the mockup's evidence paths (tests/repair.property.test.ts, fixture-guard.kiro.hook) do not exist; the spec uses the real ones.
 - Stopped for Walter's approval before task 1.
+
+## wire-desk long run
+
+- 2026-11-24 16:44, wire-desk task 1: app shell, tokens (light and dark), self-hosted fonts, frozen state (desk.ts), selectors, component props and layout slots; payment card with landing stamp, quiet line, About this run, theme toggle, source slip (line 13 highlighted), glowing empty boxes, Review address; plain-language test; fit-check script (playwright-core with installed Edge 158, no download). 224 tests passing (20 UI), tsc clean, fit check 22 passed. Screenshots T1-f04-returned in dark and light at 1440x900 and 390x844 (other states not built yet). Surprises: (1) jsdom does not open a details element on Enter, so that check runs in real Edge in the fit check; (2) the first phone screenshot showed the header controls over the title; fixed by wrapping the masthead; (3) PowerShell output in this session is unreliable, so I run checks through cmd.

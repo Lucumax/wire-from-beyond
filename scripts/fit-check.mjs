@@ -1,0 +1,186 @@
+#!/usr/bin/env node
+// Fit check and screenshots (wire-desk U35, U6.4). Real browser: the installed Microsoft Edge via playwright-core
+// (no browser download). Builds the app, serves dist/ with `vite preview`, drives the UI and measures it.
+//
+// Usage: node scripts/fit-check.mjs [--task T1] [--shots] [--skip-build]
+//   --task   prefix for screenshot names (default "check")
+//   --shots  save screenshots of every reachable state to docs/screens/
+//
+// data-testid contract (later tasks must keep these):
+//   slip-line-13, box-town, box-country, review, select-country, select-town, confirm, edit-amount,
+//   amount-input, apply-amount, run-check, revert, fail-row, counts-line, refused, case-option-F04|F08|F07
+import { spawn, spawnSync } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const task = args.includes('--task') ? args[args.indexOf('--task') + 1] : 'check';
+const shots = args.includes('--shots');
+const skipBuild = args.includes('--skip-build');
+const PORT = 4179;
+const BASE = `http://localhost:${PORT}/`;
+const SIZES = [
+  { w: 1440, h: 900 },
+  { w: 390, h: 844 },
+];
+const THEMES = ['dark', 'light'];
+const vite = join(root, 'node_modules/vite/bin/vite.js');
+
+const results = [];
+const record = (ok, name, detail = '') => {
+  results.push({ ok, name, detail });
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${detail ? `  (${detail})` : ''}`);
+};
+
+async function waitForServer(url, ms = 20000) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    try {
+      const r = await fetch(url);
+      if (r.ok) return;
+    } catch {
+      /* not up yet */
+    }
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error('preview server did not start');
+}
+
+/** Bounding box of a test id, or null when it is not on the page. */
+async function box(page, id) {
+  const el = page.getByTestId(id).first();
+  if ((await el.count()) === 0) return null;
+  return el.boundingBox();
+}
+
+function inViewport(b, w, h) {
+  return b !== null && b.x >= 0 && b.y >= 0 && b.x + b.width <= w + 0.5 && b.y + b.height <= h + 0.5;
+}
+
+async function noSideways(page) {
+  return page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
+}
+
+async function has(page, id) {
+  return (await page.getByTestId(id).count()) > 0;
+}
+
+// ---------- state drivers (each returns false when the UI for it is not built yet) ----------
+
+async function toRepaired(page) {
+  if (!(await has(page, 'review'))) return false;
+  await page.getByTestId('review').click();
+  if (!(await has(page, 'select-country'))) return false;
+  await page.getByTestId('select-country').selectOption('PT');
+  if (await has(page, 'select-town')) await page.getByTestId('select-town').selectOption('pt-porto');
+  await page.getByTestId('confirm').click();
+  return has(page, 'counts-line');
+}
+
+async function toFailed(page) {
+  if (!(await toRepaired(page)) || !(await has(page, 'edit-amount'))) return false;
+  await page.getByTestId('edit-amount').click();
+  await page.getByTestId('amount-input').fill('3100.00');
+  await page.getByTestId('apply-amount').click();
+  await page.getByTestId('run-check').click();
+  return has(page, 'fail-row');
+}
+
+async function toCase(page, key) {
+  const change = page.getByRole('button', { name: 'Change case' });
+  await change.click();
+  if (!(await has(page, `case-option-${key}`))) return false;
+  await page.getByTestId(`case-option-${key}`).click();
+  return true;
+}
+
+const STATES = [
+  { name: 'f04-returned', go: async () => true },
+  { name: 'f04-repaired', go: toRepaired },
+  { name: 'f04-failed', go: toFailed },
+  { name: 'f08-returned', go: (p) => toCase(p, 'F08') },
+  { name: 'f07-refused', go: async (p) => (await toCase(p, 'F07')) && has(p, 'refused') },
+];
+
+async function main() {
+  if (!skipBuild) {
+    const b = spawnSync(process.execPath, [vite, 'build'], { cwd: root, encoding: 'utf8' });
+    if (b.status !== 0) {
+      console.error(b.stdout, b.stderr);
+      process.exit(2);
+    }
+  }
+  const server = spawn(process.execPath, [vite, 'preview', '--port', String(PORT), '--strictPort'], { cwd: root, stdio: 'ignore' });
+  const outDir = join(root, 'docs/screens');
+  if (shots) mkdirSync(outDir, { recursive: true });
+  const saved = [];
+  let browser;
+  try {
+    await waitForServer(BASE);
+    browser = await chromium.launch({ channel: 'msedge', headless: true });
+    for (const { w, h } of SIZES) {
+      for (const theme of THEMES) {
+        for (const st of STATES) {
+          const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: theme, reducedMotion: 'reduce' });
+          const page = await ctx.newPage();
+          await page.goto(BASE);
+          await page.waitForSelector('h1');
+          await page.evaluate(() => document.fonts.ready);
+          const reached = await st.go(page);
+          const tag = `${st.name} ${theme} ${w}x${h}`;
+          if (!reached) {
+            console.log(`skip ${tag}  (not built yet)`);
+            await ctx.close();
+            continue;
+          }
+          record(await noSideways(page), `no sideways scroll: ${tag}`);
+          if (st.name === 'f04-returned') {
+            await page.evaluate(() => window.scrollTo(0, 0));
+            for (const id of ['slip-line-13', 'box-town', 'box-country', 'review']) {
+              const b = await box(page, id);
+              record(inViewport(b, w, h), `first view shows ${id}: ${tag}`, b ? `bottom ${Math.round(b.y + b.height)} of ${h}` : 'missing');
+            }
+            if (theme === 'dark') {
+              await page.getByText('About this run').focus();
+              await page.keyboard.press('Enter');
+              const open = await page.evaluate(() => document.querySelector('details.about')?.open === true);
+              record(open, `About this run opens with Enter: ${w}x${h}`);
+              await page.keyboard.press('Enter');
+            }
+          }
+          if (st.name === 'f04-failed') {
+            await page.getByTestId('fail-row').scrollIntoViewIfNeeded();
+            const fr = await box(page, 'fail-row');
+            const rv = await box(page, 'revert');
+            record(inViewport(fr, w, h) && inViewport(rv, w, h), `FAILED row and Revert fully visible together: ${tag}`);
+          }
+          if (shots) {
+            await page.evaluate(() => {
+              (document.activeElement instanceof HTMLElement ? document.activeElement : null)?.blur();
+              window.scrollTo(0, 0);
+            });
+            const file = `${task}-${st.name}-${theme}-${w}x${h}.png`;
+            await page.screenshot({ path: join(outDir, file) });
+            saved.push(file);
+          }
+          await ctx.close();
+        }
+      }
+    }
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+  if (saved.length) console.log(`saved ${saved.length} screenshots to docs/screens/:\n  ${saved.join('\n  ')}`);
+  const failed = results.filter((r) => !r.ok).length;
+  console.log(`${results.length - failed} passed, ${failed} failed`);
+  process.exit(failed ? 1 : 0);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(2);
+});

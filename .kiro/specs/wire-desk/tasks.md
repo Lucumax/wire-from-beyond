@@ -2,16 +2,16 @@
 
 Each task ends with the whole suite green, `npx tsc --noEmit` clean and `npm run fit-check` passing for the states it touches. `[P]` marks tasks that can run in parallel with the other `[P]` tasks of the same group (design.md, "Parallel work"). Tests are named by file and title.
 
-- [ ] 1. App shell and the F04 hero at 1440 and 390 (visual gate)
-  - [ ] 1.1 Dev dependencies: jsdom, @testing-library/react, @testing-library/user-event, @testing-library/jest-dom, playwright-core, @fontsource/newsreader, @fontsource/courier-prime; verify Edge is installed for the fit check; record every package in `docs/dependencies.md`.
+- [x] 1. App shell and the F04 hero at 1440 and 390 (visual gate)
+  - [x] 1.1 Dev dependencies: jsdom, @testing-library/react, @testing-library/user-event, @testing-library/jest-dom, playwright-core, @fontsource/newsreader, @fontsource/courier-prime; verify Edge is installed for the fit check; record every package in `docs/dependencies.md`.
     - Test: `tests/ui/setup.test.tsx` "renders in jsdom".
-  - [ ] 1.2 `tokens.css` (both themes), base styles, desk background, `ThemeToggle`, `AboutRun`, `Brand`, subtitle; `desk.ts` state and `selectors.ts` (frozen after this task); `App.tsx` with a stub for every component.
+  - [x] 1.2 `tokens.css` (both themes), base styles, desk background, `ThemeToggle`, `AboutRun`, `Brand`, subtitle; `desk.ts` state and `selectors.ts` (frozen after this task); `App.tsx` with a stub for every component.
     - Tests: `selectors.test.ts` "card view takes amount, currency, beneficiary, date and reference from the core", "slip highlights only the town finding's line"; `ThemeToggle.test.tsx` "starts from prefers-color-scheme and toggles by keyboard"; `AboutRun.test.tsx` "details holds the four labels and opens by keyboard".
-  - [ ] 1.3 `PaymentCard` with `Stamp` (U18, U29), `QuietLine` (U1.2), `SourceSlip` (U19), `AddressBoxes` empty state with glow (U30), the "Review address" button.
+  - [x] 1.3 `PaymentCard` with `Stamp` (U18, U29), `QuietLine` (U1.2), `SourceSlip` (U19), `AddressBoxes` empty state with glow (U30), the "Review address" button.
     - Tests: `PaymentCard.test.tsx` "USD 310.00 to ALBERTO DAS ALMAS from the core, no town named", "stamp lands once", "no stamp animation with reduced motion"; `SourceSlip.test.tsx` "line 13 4000-001 PORTO highlighted for F04"; `AddressBoxes.test.tsx` "both boxes empty and glowing"; `QuietLine.test.tsx` "LS-21 exact text".
-  - [ ] 1.4 Plain-language test for the first view (U23) and `scripts/fit-check.mjs` (U35).
+  - [x] 1.4 Plain-language test for the first view (U23) and `scripts/fit-check.mjs` (U35).
     - Tests: `tests/ui/plain-language.test.tsx` "F04 first view has no field names or jargon"; fit check "F04 first view at 1440x900 shows line 13, both boxes and Review address", same at 390x844, "no sideways scroll at 390".
-  - [ ] 1.5 Visual gate: save `docs/screens/f04-first-view-1440x900-dark.png`, `...-390x844-dark.png` and the light versions; Walter compares them with the design.
+  - [x] 1.5 Visual gate: save `docs/screens/f04-first-view-1440x900-dark.png`, `...-390x844-dark.png` and the light versions; Walter compares them with the design.
   - _Requirements: U1, U2, U12, U18, U19, U23, U25, U26, U29, U30, U35, U36_
 
 - [ ] 2. Repair panel, F04 and F08 modes [P with 5 and 6]

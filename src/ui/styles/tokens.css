@@ -1,0 +1,78 @@
+/* Wire from Beyond tokens. Adapted from concept mockup "Ledger Desk" v4 (concept, not product).
+   Light on :root, dark on [data-theme="dark"]. Solid --surface and --desk-base are the contrast references
+   (tests/ui/contrast.test.ts reads this file). */
+:root {
+  color-scheme: light;
+  --serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --type: 'Courier Prime', 'Courier New', ui-monospace, Consolas, monospace;
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --parchment: url('/assets/paper_parchment_C1.webp');
+
+  /* paper (same in both themes) */
+  --paper: #e9d6ad;
+  --paper-ink: #2a1b12;
+  --paper-muted: #42301f;
+  --paper-rule: rgba(92, 58, 30, 0.42);
+  --paper-wash: rgba(250, 236, 204, 0.5);
+  --highlight: #ecc058;
+  --rust: #7d2c20;
+  --chip-ink: #2c4a30;
+  --chip-bg: #f6efd6;
+
+  /* light theme ("daylight archive") */
+  --desk-base: #ebe2d4;
+  --desk-hi: rgba(255, 238, 205, 0.45);
+  --desk-vig: rgba(60, 40, 24, 0.22);
+  --surface: #f3e7cf;
+  --panel-bg: rgba(243, 231, 207, 0.94);
+  --panel-line: #8a6a44;
+  --brass-line: rgba(106, 69, 32, 0.55);
+  --ink: #2a1b12;
+  --muted: #33241a;
+  --brass: #4f3009;
+  --link: #4f3009;
+  --cold-line: #2f7c70;
+  --cold-label: #1d4a44;
+  --cold-fill-a: rgba(70, 150, 140, 0.14);
+  --cold-fill-b: rgba(40, 110, 105, 0.26);
+  --cold-glow: rgba(47, 124, 112, 0.3);
+  --echo: #17594a;
+  --pass: #1b5e46;
+  --fail: #7a2a21;
+  --fail-bg: #f0d5c8;
+  --fail-line: #9c4a3a;
+  --focus: #5b3b12;
+  --shadow: rgba(40, 22, 10, 0.5);
+  --tick: #6a4520;
+  --tick-you: #4f3009;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --desk-base: #110b08;
+  --desk-hi: rgba(140, 82, 36, 0.34);
+  --desk-vig: rgba(0, 0, 0, 0.72);
+  --paper-wash: rgba(247, 226, 184, 0.24);
+  --surface: #1e1511;
+  --panel-bg: rgba(30, 21, 17, 0.88);
+  --panel-line: #9c7a4c;
+  --brass-line: rgba(224, 178, 108, 0.42);
+  --ink: #f3e6cf;
+  --muted: #d9c6a8;
+  --brass: #ecc88e;
+  --link: #ecc88e;
+  --cold-line: #7fcdbf;
+  --cold-label: #d3ebe6;
+  --cold-fill-a: rgba(80, 170, 160, 0.14);
+  --cold-fill-b: rgba(30, 95, 95, 0.32);
+  --cold-glow: rgba(100, 220, 200, 0.34);
+  --echo: #a8ecda;
+  --pass: #a8ecda;
+  --fail: #ffc9b8;
+  --fail-bg: #3d1d17;
+  --fail-line: #c47a69;
+  --focus: #ffe3a9;
+  --shadow: rgba(0, 0, 0, 0.75);
+  --tick: #b89868;
+  --tick-you: #ecc88e;
+}
