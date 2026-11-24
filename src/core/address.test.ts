@@ -40,6 +40,21 @@ describe('readAddress', () => {
   });
 });
 
+describe('AdrLine count (mapping.md rules 2 and 3)', () => {
+  // MT103 :50K: and :59: carry at most 4 lines after the account line: a name and up to 3 address lines.
+  it('derived case leaves at most 2 AdrLine for a full-length field', () => {
+    const r = readAddress(['1 CRYPT LANE', 'FLOOR 2', 'NEW YORK US']);
+    expect(r.settled).toBe(true);
+    expect(r.adrLines).toEqual(['1 CRYPT LANE', 'FLOOR 2']);
+  });
+
+  it('unsettled case keeps every line as sent, even 3 (R12.2: never drop a line)', () => {
+    const r = readAddress(['RUA DAS FLORES 12', 'APARTAMENTO 3', '4000-001 PORTO']);
+    expect(r.settled).toBe(false);
+    expect(r.adrLines).toEqual(['RUA DAS FLORES 12', 'APARTAMENTO 3', '4000-001 PORTO']);
+  });
+});
+
 describe('creditorLastAddressLine (readAddress input)', () => {
   it('creditor last line of F04 is line 13', () => {
     const lines = [
