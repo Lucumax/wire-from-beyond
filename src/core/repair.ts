@@ -10,7 +10,9 @@ import type {
   LeafPath,
   PlaceRow,
   Proposal,
+  OutputModel,
   Provenance,
+  ReceiverResult,
   RepairChoice,
   Translation,
 } from './types';
@@ -90,4 +92,21 @@ export function confirmRepair(
     translation: { model: Object.freeze(model), provenance: Object.freeze(provenance) },
     record: Object.freeze({ values: proposal.values, placeEntryId, at: instant }),
   };
+}
+
+/** Status after a repair: is the town resolved, did the receiver still return it, what remains. */
+export function afterRepairStatus(
+  model: OutputModel,
+  receiver: ReceiverResult,
+): { townStatus: 'resolved' | 'left unresolved'; stillReturned: boolean; remainingFailedPaths: LeafPath[]; nextAction: string | null } {
+  const townStatus = Object.hasOwn(model, TWN) ? 'resolved' : 'left unresolved';
+  if (receiver.outcome === 'RETURNED') {
+    return {
+      townStatus,
+      stillReturned: true,
+      remainingFailedPaths: [...receiver.failedPaths],
+      nextAction: receiver.failedPaths.includes(TWN) ? TEXT.askSenderForTown : null,
+    };
+  }
+  return { townStatus, stillReturned: false, remainingFailedPaths: [], nextAction: null };
 }

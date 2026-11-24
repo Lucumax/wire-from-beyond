@@ -66,4 +66,13 @@ describe('decideOutcome', () => {
     expect(o.kind).toBe('INVALID');
     if (o.kind === 'INVALID') expect(o.limitation.lineNo).toBe(2);
   });
-});
+  it('impossible :32A: date is INVALID', () => {
+    const o = run(msg(':20:R', ':23B:CRED', ':32A:261305USD310,00', ...base.slice(3)));
+    expect(o.kind).toBe('INVALID');
+    if (o.kind === 'INVALID') expect(o.limitation).toMatchObject({ tag: ':32A:', lineNo: 4 });
+  });
+  it('invalid :32A: amount is INVALID', () => {
+    const o = run(msg(':20:R', ':23B:CRED', ':32A:261105USD310.00', ...base.slice(3)));
+    expect(o.kind).toBe('INVALID');
+    if (o.kind === 'INVALID') expect(o.limitation).toMatchObject({ tag: ':32A:', lineNo: 4 });
+  });});

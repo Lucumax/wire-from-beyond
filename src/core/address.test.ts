@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { creditorLastAddressLine, readAddress } from './address';
+import { creditorLastAddressLine, readAddress, townCandidate } from './address';
+import { PLACES, placeCandidates } from './places';
 import type { ParsedMessage, TagField } from './types';
 
 describe('readAddress', () => {
@@ -58,5 +59,19 @@ describe('creditorLastAddressLine (readAddress input)', () => {
       parseErrors: [],
     };
     expect(creditorLastAddressLine(msg)?.lineNo).toBe(13);
+  });
+});
+
+describe('A16 townCandidate', () => {
+  it('A16 matches and non-matches', () => {
+    expect(townCandidate('4000-001 PORTO')).toBe('PORTO');
+    expect(townCandidate('4000-001 PORTO ALEGRE')).toBe('PORTO ALEGRE');
+    expect(townCandidate('RUA DAS FLORES 12')).toBeNull();
+    expect(townCandidate('PORTO 4000-001')).toBeNull();
+    expect(townCandidate('PORTO')).toBeNull();
+  });
+  it('A16 PORTO ALEGRE with PT does not offer Porto', () => {
+    const c = townCandidate('4000-001 PORTO ALEGRE');
+    expect(placeCandidates(PLACES, 'PT', c)).toEqual([]);
   });
 });

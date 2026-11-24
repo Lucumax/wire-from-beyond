@@ -1,3 +1,4 @@
+import { readCcyAmount, readDate } from './money';
 import { TEXT } from './strings';
 import type { Limitation, Outcome, ParsedMessage, TagField } from './types';
 
@@ -24,7 +25,7 @@ function lineOf(f: TagField): number {
   return f.lines[0]?.lineNo ?? 0;
 }
 
-/** Decide INVALID, REFUSED or TRANSLATED. Date and amount validity are checked elsewhere (task 4). */
+/** Decide INVALID, REFUSED or TRANSLATED. Includes :32A: and :33B: date and amount validity (R5.2). */
 export function decideOutcome(msg: ParsedMessage): Outcome {
   // Step 1: INVALID.
   const firstError = msg.parseErrors[0];
@@ -49,6 +50,25 @@ export function decideOutcome(msg: ParsedMessage): Outcome {
   }
 
   const find = (tag: string): TagField | undefined => msg.fields.find((f) => f.tag === tag);
+  const bad32 = find(':32A:');
+  if (bad32) {
+    const v = value(bad32);
+    if (readDate(v.slice(0, 6)) === null || readCcyAmount(v.slice(6)) === null) {
+      return stop('INVALID', {
+        text: `Field :32A: is not a valid date, currency and amount: ${v}`,
+        tag: ':32A:',
+        lineNo: lineOf(bad32),
+      });
+    }
+  }
+  const bad33 = find(':33B:');
+  if (bad33 && readCcyAmount(value(bad33)) === null) {
+    return stop('INVALID', {
+      text: `Field :33B: is not a valid currency and amount: ${value(bad33)}`,
+      tag: ':33B:',
+      lineNo: lineOf(bad33),
+    });
+  }
 
   // Step 2: REFUSED, first hit in order.
   const f23 = find(':23B:');
