@@ -1,0 +1,12 @@
+.repair { display: grid; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--brass-line); }
+.repair h3 { margin: 0; font: italic 400 20px var(--serif); outline: none; }
+.repair-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.repair-field { display: grid; gap: 6px; align-content: start; }
+.repair-field label { font: 700 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.repair select { min-height: 40px; padding: 4px 10px; font: 500 16px var(--serif); color: var(--paper-ink); border: 1px solid #81603a;
+  background: linear-gradient(var(--paper-wash), var(--paper-wash)), var(--parchment) center / cover, var(--paper); }
+.repair select:disabled { opacity: .6; }
+.repair p { margin: 0; }
+.repair-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.box.is-filled { color: var(--paper-ink); }
+@media (max-width: 700px) { .repair-grid { grid-template-columns: minmax(0, 1fr); } }
