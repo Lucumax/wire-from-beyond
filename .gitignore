@@ -4,3 +4,4 @@ dist/
 .vite/
 coverage/
 src/ui/generated/
+.tmp/

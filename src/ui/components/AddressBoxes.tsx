@@ -38,7 +38,8 @@ export function AddressBoxes({ state }: SectionProps) {
 /** One finding per empty box, in the core's words (U5). Hidden once a box is filled. */
 export function Findings({ state }: SectionProps) {
   const boxes = boxesView(state);
-  if (!boxes || state.stage === 'repaired') return null;
+  // Shown on the returned screen only: the repair panel restates the hint and the no-town lines.
+  if (!boxes || state.stage !== 'returned') return null;
   return (
     <div className="findings" data-zone="plain" data-testid="findings">
       {boxes.map((b) => (
