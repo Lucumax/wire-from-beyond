@@ -21,6 +21,21 @@ describe('PaymentCard', () => {
     expect(stamp.style.opacity).toBe('1');
   });
 
+  it('stamp fades to 0.25 on pass and returns on Not checked', async () => {
+    const { screen, user } = renderApp();
+    expect(screen.getByTestId('stamp').style.opacity).toBe('1');
+    await user.click(screen.getByRole('button', { name: /review address/i }));
+    await user.selectOptions(screen.getByTestId('select-country'), 'PT');
+    await user.selectOptions(screen.getByTestId('select-town'), 'pt-porto');
+    await user.click(screen.getByTestId('confirm'));
+    expect(screen.getByTestId('stamp').style.opacity).toBe('0.25');
+    await user.click(screen.getByTestId('edit-amount'));
+    await user.clear(screen.getByTestId('amount-input'));
+    await user.type(screen.getByTestId('amount-input'), '3100.00');
+    await user.click(screen.getByTestId('apply-amount'));
+    expect(screen.getByTestId('stamp').style.opacity).toBe('1');
+  });
+
   it('no stamp animation with reduced motion', () => {
     const { screen, container } = renderApp({ reducedMotion: true });
     expect(screen.getByTestId('stamp')).not.toHaveClass('is-landing');

@@ -1,0 +1,37 @@
+.check { display: grid; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--brass-line); min-width: 0; }
+.check h3 { margin: 0; font: italic 400 20px var(--serif); outline: none; }
+.check p { margin: 0; }
+.check .provenance { font-size: 12px; opacity: .75; }
+.check .note, .check .hint { font-size: 13px; opacity: .85; }
+.fail-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; width: 100%; box-sizing: border-box;
+  background: var(--fail-bg); border: 1px solid var(--fail-line); color: var(--fail); border-radius: 3px; padding: 8px 12px; }
+.fail-row strong { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+.fail-row .quiet-button { flex: 0 0 auto; }
+.verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; }
+.verdict-text { display: grid; gap: 10px; flex: 1 1 280px; min-width: 0; }
+.comparison { font: 400 clamp(22px, 2.35vw, 34px) var(--serif); font-variant-numeric: tabular-nums; line-height: 1.15; }
+.ticks { list-style: none; margin: 0; padding: 0; display: flex; gap: 3px; }
+.tick { flex: 1 1 0; min-width: 0; height: 7px; border-bottom: 2px solid var(--brass-line); }
+.tick.is-byYou { background: var(--tick-you); border-radius: 2px; border-bottom-color: var(--tick-you); }
+.tick.is-offending { background: repeating-linear-gradient(135deg, var(--fail-line) 0 3px, transparent 3px 6px); border-bottom-color: var(--fail-line); }
+.receiver { font-size: 16px; }
+.receiver-label { font: 700 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; margin-right: 6px; }
+.receiver.is-pass { color: var(--pass); }
+.receiver.is-returned { color: var(--fail); }
+.seal { width: 160px; height: auto; flex: 0 0 auto; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .45));
+  -webkit-mask-image: radial-gradient(circle, #000 62%, transparent 72%); mask-image: radial-gradient(circle, #000 62%, transparent 72%); }
+.amount-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.amount-label { font: 700 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.amount-readout { font-variant-numeric: tabular-nums; }
+.amount-row input { min-height: 40px; width: 9em; padding: 4px 10px; font: 500 16px var(--serif); }
+.amount-row .hint { flex-basis: 100%; }
+.all-values table { width: 100%; border-collapse: collapse; font: 12px var(--mono); }
+.all-values th, .all-values td { text-align: left; padding: 3px 6px; overflow-wrap: anywhere; border-bottom: 1px solid var(--brass-line); }
+.all-values tr.is-repaired td { font-weight: 700; }
+.all-values tr.is-offending td { color: var(--fail); font-weight: 700; }
+@keyframes tick-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes seal-press { from { transform: scale(1.12); opacity: 0; } to { transform: none; opacity: 1; } }
+.motion .ticks.is-filling .tick { transform-origin: left; animation: tick-fill 160ms ease-out both; animation-delay: calc(var(--i) * 18ms); }
+.motion .seal.is-pressing { animation: seal-press 320ms ease-out both; }
+@media (max-width: 700px) { .seal { width: 110px; } .verdict { flex-direction: column; align-items: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .motion .ticks.is-filling .tick, .motion .seal.is-pressing { animation: none; } }
