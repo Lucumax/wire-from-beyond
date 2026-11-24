@@ -1,5 +1,5 @@
-// STUB (task 1.3). Signatures are frozen; bodies are filled in by the task named below.
-// Task 2d. Simulated receiving bank (R31).
+// Task 2d. Simulated receiving bank (R31). Pure: no I/O.
+import { LS, TEXT } from './strings';
 import type { OutputModel, ReceiverPolicy, ReceiverResult } from './types';
 
 export const RECEIVER_POLICY_V1: ReceiverPolicy = Object.freeze({
@@ -8,7 +8,19 @@ export const RECEIVER_POLICY_V1: ReceiverPolicy = Object.freeze({
 });
 
 export function simulateReceiverCheck(output: OutputModel, policy: ReceiverPolicy): ReceiverResult {
-  void output;
-  void policy;
-  throw new Error('not implemented');
+  const failedPaths = policy.requiredPaths.filter((p) => {
+    const v = Object.prototype.hasOwnProperty.call(output, p) ? output[p] : undefined;
+    return v === undefined || v.trim() === '';
+  });
+  if (failedPaths.length === 0) {
+    return { outcome: 'ACCEPTED_BY_SIMULATED_CHECK', policyId: policy.id };
+  }
+  return {
+    outcome: 'RETURNED',
+    policyId: policy.id,
+    reasonText: LS.returnReason,
+    failedPaths,
+    reasonCode: null,
+    label: TEXT.receiverLabel,
+  };
 }
