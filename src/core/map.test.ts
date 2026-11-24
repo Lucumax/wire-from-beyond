@@ -21,11 +21,38 @@ const SLICE_PATHS = [
   'CdtTrfTxInf/Cdtr/PstlAdr/AdrLine[1]',
 ];
 
-describe('map (slice)', () => {
+describe('map', () => {
   const t = mapToModel(parseMt103(fixture('F04_address_no_country.txt')), INSTANT);
 
-  it('maps exactly the 11 slice paths for F04', () => {
-    expect(Object.keys(t.model).sort()).toEqual([...SLICE_PATHS].sort());
+  it('maps the 11 slice paths and 27 paths in all for F04', () => {
+    for (const p of SLICE_PATHS) expect(Object.keys(t.model), p).toContain(p);
+    expect(Object.keys(t.model)).toHaveLength(27);
+  });
+
+  it('constants labelled constant, CreDtTm labelled clock', () => {
+    const cls = (p: string) => t.provenance.find((r) => r.path === p);
+    expect(cls('GrpHdr/NbOfTxs')).toMatchObject({ class: 'constant', value: '1' });
+    expect(cls('GrpHdr/SttlmInf/SttlmMtd')).toMatchObject({ class: 'constant', value: 'INDA', note: 'assumption, flagged in mapping.md' });
+    expect(cls('CdtTrfTxInf/PmtId/EndToEndId')).toMatchObject({ class: 'constant', value: 'NOTPROVIDED' });
+    expect(cls('GrpHdr/CreDtTm')).toMatchObject({ class: 'clock', value: INSTANT, from: `injected instant ${INSTANT}` });
+  });
+
+  it('absent :52A: and :57A: carry their default texts', () => {
+    const dbtrAgt = t.provenance.find((r) => r.path === 'CdtTrfTxInf/DbtrAgt/FinInstnId/BICFI');
+    const cdtrAgt = t.provenance.find((r) => r.path === 'CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI');
+    expect(dbtrAgt).toMatchObject({ class: 'absent-default', from: 'GRVYUS30XXX', note: 'defaulted to the sending bank (assumption)' });
+    expect(cdtrAgt).toMatchObject({ class: 'absent-default', from: 'CRPTPTP0XXX', note: 'defaulted to the receiving bank (assumption)' });
+  });
+
+  it('present :57A: is copied (F01)', () => {
+    const f01 = mapToModel(parseMt103(fixture('F01_basic_sha.txt')), INSTANT);
+    expect(f01.provenance.find((r) => r.path === 'CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI')).toMatchObject({ class: 'copied', value: 'CRPTPTP0' });
+  });
+
+  it('accounts follow account-iban-or-other', () => {
+    expect(t.model['CdtTrfTxInf/CdtrAcct/Id/IBAN']).toBe('PT21999999990001234567890');
+    expect(t.model['CdtTrfTxInf/DbtrAcct/Id/Othr/Id']).toBe('987654321');
+    expect(t.provenance.find((r) => r.path === 'CdtTrfTxInf/CdtrAcct/Id/IBAN')?.rule).toBe('account-iban-or-other');
   });
 
   it('every slice path has one provenance record', () => {

@@ -23,6 +23,7 @@ Every dependency needs a line here: name, version installed, licence, why. Keep 
 | @types/react | 19.3.0 | MIT | React types |
 | @types/react-dom | 19.3.0 | MIT | React DOM types |
 | @types/node | 26.6.6 | MIT | Node types for tests (`node:fs`, `node:crypto`) |
+| @xmldom/xmldom | 0.9.12 | MIT | test-only XML parser for the F04 read-back (R38a); never imported by `src/` |
 
 ## Data
 

@@ -65,6 +65,38 @@ function findingsFor(row: PlaceRow | null): Finding[] {
   return [town, country];
 }
 
+const MONEY_PATHS = [
+  'CdtTrfTxInf/IntrBkSttlmAmt',
+  'CdtTrfTxInf/IntrBkSttlmAmt/@Ccy',
+  'CdtTrfTxInf/IntrBkSttlmDt',
+  'CdtTrfTxInf/InstdAmt',
+  'CdtTrfTxInf/InstdAmt/@Ccy',
+  'CdtTrfTxInf/InstgAgt/FinInstnId/BICFI',
+  'CdtTrfTxInf/InstdAgt/FinInstnId/BICFI',
+  'CdtTrfTxInf/DbtrAgt/FinInstnId/BICFI',
+  'CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI',
+  'CdtTrfTxInf/PmtId/UETR',
+];
+
+const moneyValues = fc.record(
+  Object.fromEntries(MONEY_PATHS.map((p) => [p, fc.stringMatching(/^[A-Z0-9.:-]{1,20}$/)])) as Record<string, fc.Arbitrary<string>>,
+);
+
+describe('PR13', () => {
+  it('PR13 money, dates, BICs and UETR survive repair', () => {
+    fc.assert(
+      fc.property(scenario, moneyValues, ({ model, country, row }, money) => {
+        const withMoney = Object.freeze({ ...model, ...money }) as OutputModel;
+        const translation: Translation = { model: withMoney, provenance: [] };
+        const proposal = proposeRepair(translation, findingsFor(row), { country, placeEntryId: row ? row.id : null }, PLACES);
+        const after = confirmRepair(translation, proposal, PLACES, AT).translation.model;
+        for (const p of MONEY_PATHS) expect(after[p], p).toBe(withMoney[p]);
+      }),
+      { numRuns: 200 },
+    );
+  });
+});
+
 describe('PR12', () => {
   it('PR12 repair touches only the allowlist', () => {
     fc.assert(
