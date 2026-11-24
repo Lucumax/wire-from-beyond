@@ -7,7 +7,7 @@ export const LS = {
   /** LS-02 short form. */
   limitsShort:
     'All cases are made-up, and only the core fields are covered. The receiving bank is simulated. Nothing is sent.',
-  /** LS-03. The first sentence is the only allowed use of "compliant". */
+  /** LS-03. Its first sentence is one of the two exact exceptions of the banned-phrase test (R42). */
   notSchemaValidated:
     'Not CBPR+ compliant, and not checked against the official XML schema. The output uses the pacs.008.001.08 element names and order taken from public bank guides. Nothing here shows that a bank or payment network would accept it.',
   /** LS-10. */

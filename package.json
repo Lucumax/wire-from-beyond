@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "coverage-line": "node scripts/coverage-line.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
