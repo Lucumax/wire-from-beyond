@@ -1,6 +1,7 @@
-// U23: no field names or jargon in the plain zone.
+// U23: no field names or jargon in the plain zone, in any state.
 import { describe, expect, it } from 'vitest';
 import { jargonIn, plainZoneText, renderApp } from './helpers';
+import { STATE_NAMES, reach } from './states';
 
 describe('plain language', () => {
   it('F04 first view has no field names or jargon', () => {
@@ -10,6 +11,12 @@ describe('plain language', () => {
     expect(text).toContain('Town');
     expect(text).toContain('Country');
     expect(jargonIn(text)).toEqual([]);
+  });
+
+  it.each(STATE_NAMES)('no jargon in any state: %s', async (name) => {
+    const { container } = await reach(name);
+    expect(container.querySelectorAll('[data-zone="plain"]').length).toBeGreaterThan(0);
+    expect(jargonIn(plainZoneText(container))).toEqual([]);
   });
 
   it('the jargon check catches a planted path', () => {

@@ -4,7 +4,7 @@
 //
 // Usage: node scripts/fit-check.mjs [--task T1] [--shots] [--skip-build]
 //   --task   prefix for screenshot names (default "check")
-//   --shots  save screenshots of every reachable state to docs/screens/
+//   --shots  save screenshots of every reachable state to docs/screens/ (or --out <folder>)
 //
 // data-testid contract (later tasks must keep these):
 //   slip-line-13, box-town, box-country, review, select-country, select-town, confirm, edit-amount,
@@ -20,6 +20,7 @@ const args = process.argv.slice(2);
 const task = args.includes('--task') ? args[args.indexOf('--task') + 1] : 'check';
 const shots = args.includes('--shots');
 const skipBuild = args.includes('--skip-build');
+const outArg = args.includes('--out') ? args[args.indexOf('--out') + 1] : 'docs/screens';
 const PORT = 4179;
 const BASE = `http://localhost:${PORT}/`;
 const SIZES = [
@@ -114,7 +115,7 @@ async function main() {
     }
   }
   const server = spawn(process.execPath, [vite, 'preview', '--port', String(PORT), '--strictPort'], { cwd: root, stdio: 'ignore' });
-  const outDir = join(root, 'docs/screens');
+  const outDir = resolve(root, outArg);
   if (shots) mkdirSync(outDir, { recursive: true });
   const saved = [];
   let browser;
