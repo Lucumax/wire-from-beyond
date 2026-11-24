@@ -14,7 +14,8 @@ const PROTECTED = ['fixtures', 'expected'];
 const PATH_KEY = /path|file|target|dest|source|src|from|^to$|uri/i;
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const logFile = resolve(root, 'docs', 'kiro-log.md');
+// HK1_LOG_FILE lets the self-test write to a temporary file instead of the real log.
+const logFile = process.env.HK1_LOG_FILE ? resolve(process.env.HK1_LOG_FILE) : resolve(root, 'docs', 'kiro-log.md');
 
 function readStdin() {
   return new Promise((done) => {
