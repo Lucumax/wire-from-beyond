@@ -2,7 +2,7 @@
 
 ## Read-only files
 
-Everything under `fixtures/` and `expected/` is read-only for the agent. The expected files are hand-written, independent of the mapper and the production parser. Never regenerate or edit them to make a test pass. If a test disagrees with an expected file, report it and let the user decide. Some files ask the user to check them against the fixture before first use (for example F08).
+Everything under `fixtures/` and `expected/` is read-only for the agent. The expected files were prepared independently of the mapper and the production parser. Never regenerate or edit them to make a test pass. If a test disagrees with an expected file, report it and let the user decide. Some files ask the user to check them against the fixture before first use (for example F08).
 
 ## Determinism
 

@@ -18,7 +18,7 @@ const runs = { 'src/core/x.property.test.ts': { P1: 200, P2: 300 } };
 
 describe('coverage line', () => {
   it('K is 3 when all oracles pass', () => {
-    expect(coverageLine(report([passed('d')]), runs)).toBe('3 of 3 cases match the hand-written expected values; 200 property cases pass');
+    expect(coverageLine(report([passed('d')]), runs)).toBe('3 of 3 cases match the expected values prepared independently of the translation; 200 property cases pass');
   });
 
   it('one failed assertion drops its case', () => {
@@ -26,7 +26,7 @@ describe('coverage line', () => {
   });
 
   it('a missing oracle file does not count', () => {
-    expect(coverageLine({ testResults: [] }, {})).toBe('0 of 3 cases match the hand-written expected values; 0 property cases pass');
+    expect(coverageLine({ testResults: [] }, {})).toBe('0 of 3 cases match the expected values prepared independently of the translation; 0 property cases pass');
   });
 
   it('reads numRuns from the property tests in the repo', () => {

@@ -4,9 +4,9 @@ const found = import.meta.glob<{ k: number }>('./generated/build-status.json', {
 /** Pure: the line for a given build status (or none). */
 export function formatBuildStatus(status: { k: number } | undefined): string {
   if (status && Number.isInteger(status.k) && status.k >= 0 && status.k <= 3) {
-    return `Hand-written expected values: checked in the build, ${status.k} of 3 cases`;
+    return `Expected values prepared independently of the translation: ${status.k} of 3 cases match, checked in the build`;
   }
-  return 'Hand-written expected values: not checked in this build';
+  return 'Expected values prepared independently of the translation: not checked in this build';
 }
 
 export function buildStatusLine(): string {

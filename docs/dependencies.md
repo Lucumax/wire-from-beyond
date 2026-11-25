@@ -37,5 +37,5 @@ Every dependency needs a line here: name, version installed, licence, why. Keep 
 
 | Name | Source | Licence | Why |
 |---|---|---|---|
-| `src/data/places.json` | hand-written demo list of about 40 towns, labelled demo list, not complete; synthetic; MIT (this repo) | MIT (this repo) | town candidates (R34) |
+| `src/data/places.json` | demo list of about 40 towns written for this project, labelled demo list, not complete; synthetic; MIT (this repo) | MIT (this repo) | town candidates (R34) |
 | `src/data/iso3166-alpha2.json` | ISO 3166-1 alpha-2 codes typed from the public list [VERIFY against the ISO list] | codes are facts; file MIT (this repo) | country checks (R12, R13) |

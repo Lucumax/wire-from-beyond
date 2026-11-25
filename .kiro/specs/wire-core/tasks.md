@@ -68,6 +68,6 @@ Order follows the prepared "Task order to approve". Each task ends with the whol
     - Tests: `tests/honesty.test.ts` "no banned phrase in public strings, README or docs", "no network import in src/core", "no Number() or parseFloat on amounts in src/core".
   - [x] 7.2 PR1, PR2, PR5, and PR3 if time remains.
     - Tests: `money.property.test.ts` "PR1 money survives", "PR3 decimal round trip"; `map.property.test.ts` "PR2 nothing invented", "PR5 no guessed country".
-  - [x] 7.3 Coverage line script: prints "K of 3 cases match the hand-written expected values; N property cases pass", K counting F04, F08 and F07 only when every oracle assertion passes.
+  - [x] 7.3 Coverage line script: prints "K of 3 cases match the expected values prepared independently of the translation; N property cases pass", K counting F04, F08 and F07 only when every oracle assertion passes.
     - Test: `tests/coverage-line.test.ts` "K is 3 when all oracles pass".
   - _Requirements: R17, R18, R19, R21, R38, R42, R43, R44, R46; PR1, PR2, PR3, PR5_

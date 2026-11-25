@@ -37,4 +37,4 @@ With the clock injected, translating the same input twice gives byte-identical o
 ## Tips
 
 - Keep your own literal copy of the allowlist in tests. Never import the production constant.
-- Read hand-written expected files with plain `JSON.parse`. Never regenerate them from the code under test.
+- Read independently prepared expected files with plain `JSON.parse`. Never regenerate them from the code under test.

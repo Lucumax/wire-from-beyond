@@ -118,7 +118,7 @@ Layout: one column of sections at < 1100 px; at ≥ 1100 px the card spans the w
 
 ## Build-time "K of 3" line (U21)
 
-`scripts/build-status.mjs` runs `scripts/coverage-line.mjs` and writes `src/generated/build-status.json` (`{ k, line, ranAt }`, git-ignored). `npm run build` runs it first. The UI imports it through `import.meta.glob(..., { eager: true })`; when the file is missing (dev, tests) the line reads "Hand-written expected values: not checked in this build". The line is hidden whenever `visibleStatus` is not a pass for the shown output.
+`scripts/build-status.mjs` runs `scripts/coverage-line.mjs` and writes `src/generated/build-status.json` (`{ k, line, ranAt }`, git-ignored). `npm run build` runs it first. The UI imports it through `import.meta.glob(..., { eager: true })`; when the file is missing (dev, tests) the line reads "Expected values prepared independently of the translation: not checked in this build". The line is hidden whenever `visibleStatus` is not a pass for the shown output.
 
 ## Testing
 

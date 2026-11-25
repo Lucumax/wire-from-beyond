@@ -1,5 +1,5 @@
 {
-  "_note": "demo list, not complete. Hand-written synthetic demo data for Wire from Beyond.",
+  "_note": "demo list, not complete. Synthetic demo data written for Wire from Beyond.",
   "rows": [
     { "id": "pt-porto", "country": "PT", "name": "Porto", "normalized": "PORTO" },
     { "id": "pt-lisboa", "country": "PT", "name": "Lisboa", "normalized": "LISBOA" },

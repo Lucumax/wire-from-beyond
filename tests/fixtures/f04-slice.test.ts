@@ -1,4 +1,4 @@
-// Task 2i: F04 thin slice against the hand-written expected file (R38).
+// Task 2i: F04 thin slice against the independently prepared expected file (R38).
 // Expected values are read with plain JSON.parse. The allowlist is this file's own literal.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';

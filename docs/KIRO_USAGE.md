@@ -15,7 +15,7 @@ Requirements that drove real decisions:
 - **R22 (truthful status).** Results are tied to the checked output's content hash and a revision counter, so a Revert shows "Not checked" even when the content matches an earlier pass.
 - **R33 (town candidate).** One strict pattern on the creditor's last address line only: four digits, a hyphen, three digits, a space, then capital-letter words. "RUA DAS FLORES 12" is a street, not a town.
 - **R35 and R37 (allowlist and nothing-else-changed).** One frozen two-path allowlist; the check compares the union of paths before and after (F04: 29 compared, 2 changed, 27 unchanged).
-- **R38 (independent expected values).** Tests compare the real output with hand-written files by exact map equality, read them with plain `JSON.parse`, and hold their own literal allowlist. Coverage line from the build: "3 of 3 cases match the hand-written expected values; 2500 property cases pass".
+- **R38 (independent expected values).** Tests compare the real output with expected files prepared independently of the translation (drafted with a separate LLM assistant before the code existed, never produced by the code under test) by exact map equality, read them with plain `JSON.parse`, and hold their own literal allowlist. Coverage line from the build: "3 of 3 cases match the expected values prepared independently of the translation; 2500 property cases pass". The app shows it as "Expected values prepared independently of the translation: 3 of 3 cases match, checked in the build".
 
 ### `wire-desk` (the return desk UI), `.kiro/specs/wire-desk/`
 

@@ -15,7 +15,7 @@ npm run build
 
 What `npm run build` does:
 
-1. `prebuild` runs `scripts/build-status.mjs`, which runs the whole test suite once and writes the line "K of 3 cases match the hand-written expected values" for the check panel (git-ignored file `src/ui/generated/build-status.json`).
+1. `prebuild` runs `scripts/build-status.mjs`, which runs the whole test suite once and writes the line "K of 3 cases match the expected values prepared independently of the translation" for the check panel (git-ignored file `src/ui/generated/build-status.json`).
 2. `build` runs `tsc --noEmit` and `vite build`. The site goes to `dist/`.
 3. `postbuild` runs `scripts/check-dist.mjs`, which fails the build if anything in `dist/` points outside `dist/` (no external fonts, no external scripts, no missing files).
 

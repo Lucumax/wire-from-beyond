@@ -1,4 +1,4 @@
-// Task 3: F04 complete, exact map equality with the hand-written expected file (R38 b).
+// Task 3: F04 complete, exact map equality with the independently prepared expected file (R38 b).
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';

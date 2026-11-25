@@ -193,7 +193,7 @@ Sources: `.kiro/steering/product.md`, `tech.md`, `structure.md`, `mapping.md`, `
 
 ### R38 Independent expected values
 
-1. THE SYSTEM SHALL be tested against the hand-written files in `expected/returns/`: `WFB-RETURN-01.expected_return_and_repair.json`, `WFB-ABSENT-01.expected_return_and_repair.json`, `WFB-ABSENT-01.expected_after_country_only.json`, `WFB-REFUSED-01.expected_stop.json`.
+1. THE SYSTEM SHALL be tested against the independently prepared files in `expected/returns/`: `WFB-RETURN-01.expected_return_and_repair.json`, `WFB-ABSENT-01.expected_return_and_repair.json`, `WFB-ABSENT-01.expected_after_country_only.json`, `WFB-REFUSED-01.expected_stop.json`.
 2. The tests SHALL (a) hold their own literal two-path allowlist and not import the production constant, with one test asserting the constant equals the literal; (b) compare by exact map equality: the before-repair map equals `unchangedValues`, the after-repair map equals `unchangedValues` plus `changedPaths`, and the counts equal `counts`; (c) use the injected instant `2026-11-02T09:00:00Z`; (d) read the files with plain `JSON.parse`, never with production code.
 3. "K of 3 cases" SHALL count F04, F08 and F07 only, each only when every assertion of its oracle passes:
    - F04: TRANSLATED; before-repair map equals the 27 `unchangedValues`; return equals `expectedReturn`; findings equal `expectedFindings`; after PT, Porto and Confirm the map equals `unchangedValues` plus `changedPaths`; counts 29, 2, 27; ACCEPTED_BY_SIMULATED_CHECK.

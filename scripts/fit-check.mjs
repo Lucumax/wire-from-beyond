@@ -236,7 +236,7 @@ async function main() {
           }
           if (prod && st.name === 'f04-repaired') {
             const line = await page.getByTestId('build-line').textContent();
-            record(/^Hand-written expected values: checked in the build, 3 of 3 cases/.test(line ?? ''), `production build line reads 3 of 3: ${tag}`, line ?? 'missing');
+            record(/^Expected values prepared independently of the translation: 3 of 3 cases match, checked in the build/.test(line ?? ''), `production build line reads 3 of 3: ${tag}`, line ?? 'missing');
           }
           if (st.name === 'f04-failed') {
             // At 1440x900 the whole failed state fits in the first view (Walter's T8 review).

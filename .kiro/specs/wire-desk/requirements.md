@@ -99,7 +99,7 @@ Sources: `.kiro/steering/*.md`, `.kiro/specs/wire-core/*`, `docs/locked-strings.
 
 ### U21 Check panel
 
-1. WHEN a repair is confirmed THE SYSTEM SHALL start a check session (core `startSession`, `runCheck`) and show: "Compared with the original translation"; one big counts line (`<K> unchanged. <M> changed, both by you.` for two set paths, `<K> unchanged. 1 changed, by you.` for one); one tick per compared path; the simulated receiver result with "Nothing is sent." next to any pass; LS-19; the compact provenance line (U9.2); an expandable full table of every path before and after; and the build line "Hand-written expected values: checked in the build, K of 3 cases" taken from the build-time coverage result, never shown for an edited output.
+1. WHEN a repair is confirmed THE SYSTEM SHALL start a check session (core `startSession`, `runCheck`) and show: "Compared with the original translation"; one big counts line (`<K> unchanged. <M> changed, both by you.` for two set paths, `<K> unchanged. 1 changed, by you.` for one); one tick per compared path; the simulated receiver result with "Nothing is sent." next to any pass; LS-19; the compact provenance line (U9.2); an expandable full table of every path before and after; and the build line "Expected values prepared independently of the translation: checked in the build, K of 3 cases" taken from the build-time coverage result, never shown for an edited output.
 2. All counts SHALL come from the core's `PreservationResult`; R SHALL be the number of paths in the core's confirmation record.
 
 ### U22 Country-only screen (F08)

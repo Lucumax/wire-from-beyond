@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Task 7.3: prints "K of 3 cases match the hand-written expected values; N property cases pass".
+// Task 7.3: prints "K of 3 cases match the expected values prepared independently of the translation; N property cases pass".
 // K counts F04, F08 and F07 only, each only when every test in its oracle file passed (R38).
 // N is the number of generated property cases that ran in passing property tests (numRuns per test).
 // Usage: node scripts/coverage-line.mjs   (runs Vitest once with the JSON reporter)
@@ -37,7 +37,7 @@ export function coverageLine(results, propertyRuns) {
       if (t.status === 'passed' && titles[t.title] !== undefined) n += titles[t.title];
     }
   }
-  return `${k} of 3 cases match the hand-written expected values; ${n} property cases pass`;
+  return `${k} of 3 cases match the expected values prepared independently of the translation; ${n} property cases pass`;
 }
 
 /** Reads numRuns per property test from the test sources (it('<title>' ... { numRuns: N })). */
