@@ -2,10 +2,10 @@
 // test's own edit "3100.00".
 import { renderApp } from './helpers';
 
-export type StateName = 'f04-returned' | 'f04-reviewing' | 'f04-repaired' | 'f04-edited' | 'f04-failed' | 'f04-reverted' | 'f08-returned' | 'f08-repaired' | 'f07-refused';
+export type StateName = 'f04-returned' | 'f04-review' | 'f04-reviewing' | 'f04-repaired' | 'f04-edited' | 'f04-failed' | 'f04-reverted' | 'f08-returned' | 'f08-repaired' | 'f07-refused';
 
 export const STATE_NAMES: readonly StateName[] = [
-  'f04-returned', 'f04-reviewing', 'f04-repaired', 'f04-edited', 'f04-failed', 'f04-reverted', 'f08-returned', 'f08-repaired', 'f07-refused',
+  'f04-returned', 'f04-review', 'f04-reviewing', 'f04-repaired', 'f04-edited', 'f04-failed', 'f04-reverted', 'f08-returned', 'f08-repaired', 'f07-refused',
 ];
 
 export async function reach(name: StateName, opts: { dark?: boolean; reducedMotion?: boolean } = {}) {
@@ -29,6 +29,11 @@ export async function reach(name: StateName, opts: { dark?: boolean; reducedMoti
   };
   switch (name) {
     case 'f04-returned':
+      break;
+    case 'f04-review':
+      await user.click(screen.getByTestId('review'));
+      await user.selectOptions(screen.getByTestId('select-country'), 'PT');
+      await user.selectOptions(screen.getByTestId('select-town'), 'pt-porto');
       break;
     case 'f04-reviewing':
       await user.click(screen.getByTestId('review'));

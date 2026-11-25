@@ -193,3 +193,6 @@ h1, h2, h3, p, dl, dd, ul, ol { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* Capture scenes: the frame says RUN: REPLAY itself (U9.3). */
+.replay-tag { margin-top: 2px; font: 700 12px var(--mono); letter-spacing: .08em; color: var(--brass); }

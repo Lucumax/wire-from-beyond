@@ -177,6 +177,14 @@ Sources: `.kiro/steering/*.md`, `.kiro/specs/wire-core/*`, `docs/locked-strings.
 2. THE SYSTEM SHALL invent no value: every value comes from the core. Any placeholder in a prototype carries a visible `mock` marker and is removed before recording.
 3. Textures in `public/assets/` are listed in NOTICE.md as AI-generated concept textures.
 
+### U37 Capture scenes (added Nov 24 for the demo film)
+
+1. WHEN the address carries `?scene=<name>` with a known name (`f04-returned`, `f04-review`, `f04-repaired`, `f04-failed`, `f04-reverted`, `f08`, `f07`) THE SYSTEM SHALL reach that state by replaying the same reducer actions a person clicks, through wire-core, never by typed-in values (the one test edit "3100.00" is the person's own input).
+2. WHILE a scene's state is shown unchanged THE SYSTEM SHALL show RUN: REPLAY on the frame (the quiet line area, or the refused screen) and in "About this run" instead of RUN: LIVE (U9.3).
+3. WHEN the person changes anything other than the view (theme, table view, case list, detail panel) THE SYSTEM SHALL drop the replay label.
+4. WITHOUT the parameter, or with an unknown scene name, THE SYSTEM SHALL behave exactly as before.
+5. Each scene SHALL equal the state reached by clicking (a test compares the main screen text), the stamp landing and the ticks filling SHALL run once per load, and both are off with reduced motion.
+
 ## Cut (not built)
 
 U3 board view, U10 downloads, U13 ghost list, U17 board secondary. Also cut: planchette animation, Markdown twin, gallery, paste box, partial mode, returns queue (on hold).

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { LS, TEXT } from '../../core/strings';
 import type { Limitation } from '../../core/types';
+import { UI } from '../strings';
 import '../styles/case.css';
 import type { SectionProps } from './types';
 
@@ -58,6 +59,11 @@ export function RefusedScreen({ state, dispatch }: SectionProps) {
           {title}
         </h2>
         <p data-testid="refused-sentence">{sentence}</p>
+        {state.replay !== null && (
+          <p className="replay-tag" data-testid="replay-tag">
+            {UI.replayLabel}
+          </p>
+        )}
         <button type="button" className="primary" onClick={() => dispatch({ type: 'openCaseList' })}>
           {TEXT.chooseAnotherCase}
         </button>

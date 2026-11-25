@@ -24,6 +24,9 @@ export const UI = {
     ['READER: RULE-BASED', 'Rules, no AI model, read the message.'],
     ['RECEIVER: SIMULATED', 'The receiving bank here is simulated. Nothing is sent.'],
   ] as const,
+  /** U9.3: shown on the frame itself while a capture scene is active. */
+  replayLabel: 'RUN: REPLAY',
+  replaySentence: 'Recorded user actions were replayed through the same code just now. Every value still comes from that code.',
   /** U9.2. */
   provenanceLine: 'Ran in this browser \u00b7 Rule-based reader \u00b7 Simulated receiver',
 } as const;

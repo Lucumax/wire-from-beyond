@@ -8,6 +8,7 @@ import '@fontsource/courier-prime/700.css';
 import './styles/tokens.css';
 import './styles/app.css';
 import { App } from './App';
+import { parseScene } from './state/scenes';
 
 // The clock is read once, here, and injected into the core (tech.md).
 const instant = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
@@ -16,7 +17,7 @@ const root = document.getElementById('root');
 if (root) {
   createRoot(root).render(
     <StrictMode>
-      <App instant={instant} />
+      <App instant={instant} scene={parseScene(window.location.search)} />
     </StrictMode>,
   );
 }

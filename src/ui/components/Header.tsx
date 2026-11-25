@@ -32,13 +32,16 @@ export function ThemeToggle({ state, dispatch }: SectionProps) {
   );
 }
 
-export function AboutRun() {
+export function AboutRun({ replay = false }: { replay?: boolean }) {
+  const labels = UI.runLabels.map(([label, sentence]) =>
+    label === 'RUN: LIVE' && replay ? ([UI.replayLabel, UI.replaySentence] as const) : ([label, sentence] as const),
+  );
   return (
     <details className="about">
       <summary className="quiet-button">{UI.aboutRun}</summary>
       <div className="about-body">
         <dl>
-          {UI.runLabels.map(([label, sentence]) => (
+          {labels.map(([label, sentence]) => (
             <div key={label}>
               <dt>{label}</dt>
               <dd>{sentence}</dd>
@@ -62,7 +65,7 @@ export function Header(props: SectionProps) {
         <div className="desk-controls">
           <ThemeToggle {...props} />
           <i aria-hidden="true" />
-          <AboutRun />
+          <AboutRun replay={props.state.replay !== null} />
           <i aria-hidden="true" />
           <button type="button" className="quiet-button" aria-expanded={props.state.tableOpen} aria-controls="table-view" onClick={() => dispatch({ type: 'toggleTable' })}>
             Table view

@@ -38,6 +38,8 @@ export interface DeskState {
   caseListOpen: boolean;
   /** Bumped on every case load so the stamp lands once per case (U29). */
   loadId: number;
+  /** The capture scene this state was replayed from (U9.3, U37); null for a live session. Cleared by any data-changing action. */
+  replay: string | null;
 }
 
 export type DeskAction =
@@ -80,10 +82,21 @@ export function initialState(instant: Instant, theme: Theme, caseKey: CaseKey = 
     tableOpen: false,
     caseListOpen: false,
     loadId,
+    replay: null,
   };
 }
 
+/** Actions that only change what is shown, not any result: a replayed frame stays a replay through them. */
+const VIEW_ONLY: ReadonlySet<DeskAction['type']> = new Set(['toggleTheme', 'toggleTable', 'openCaseList', 'closeCaseList', 'openDetail', 'closeDetail']);
+
+/** The reducer. A replayed scene turns into a live session as soon as an action changes data (U9.3). */
 export function deskReducer(state: DeskState, action: DeskAction): DeskState {
+  const next = reduceDesk(state, action);
+  if (next === state || state.replay === null || VIEW_ONLY.has(action.type)) return next;
+  return { ...next, replay: null };
+}
+
+function reduceDesk(state: DeskState, action: DeskAction): DeskState {
   switch (action.type) {
     case 'selectCase':
       return { ...initialState(state.instant, state.theme, action.caseKey, state.loadId + 1), tableOpen: state.tableOpen };

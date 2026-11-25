@@ -3,6 +3,7 @@ import { useEffect, useReducer } from 'react';
 import type { Instant } from '../core/types';
 import { preferredTheme, useReducedMotion } from './hooks';
 import { deskReducer, initialState } from './state/desk';
+import { sceneState, type SceneName } from './state/scenes';
 import { AddressBoxes, Findings } from './components/AddressBoxes';
 import { ChangeCase } from './components/ChangeCase';
 import { CheckPanel } from './components/CheckPanel';
@@ -18,8 +19,11 @@ import { ReviewAction } from './components/ReviewAction';
 import { SourceSlip } from './components/SourceSlip';
 import { TableView } from './components/TableView';
 
-export function App({ instant }: { instant: Instant }) {
-  const [state, dispatch] = useReducer(deskReducer, undefined, () => initialState(instant, preferredTheme()));
+/** scene: a capture scene from ?scene=... (null or absent: the normal app). */
+export function App({ instant, scene = null }: { instant: Instant; scene?: SceneName | null }) {
+  const [state, dispatch] = useReducer(deskReducer, undefined, () =>
+    scene ? sceneState(instant, preferredTheme(), scene) : initialState(instant, preferredTheme()),
+  );
   const reduced = useReducedMotion();
   const props = { state, dispatch };
 
@@ -48,7 +52,7 @@ export function App({ instant }: { instant: Instant }) {
           {translated ? (
             <>
               <PaymentCard {...props} />
-              <QuietLine />
+              <QuietLine replay={state.replay !== null} />
               <div className="workbench">
                 <SourceSlip {...props} />
                 <section className="panel" aria-label="New format, address repair and check">

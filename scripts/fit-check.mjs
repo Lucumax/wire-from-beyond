@@ -213,6 +213,40 @@ async function main() {
         }
       }
     }
+    // Capture scenes (?scene=...): each reaches its screen on load, says RUN: REPLAY, and does not scroll sideways.
+    const SCENE_EXPECT = {
+      'f04-returned': 'review',
+      'f04-review': 'confirm',
+      'f04-repaired': 'counts-line',
+      'f04-failed': 'fail-row',
+      'f04-reverted': 'run-check',
+      f08: 'review',
+      f07: 'refused',
+    };
+    for (const { w, h } of SIZES) {
+      for (const [scene, testId] of Object.entries(SCENE_EXPECT)) {
+        const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: 'dark', reducedMotion: 'reduce' });
+        const page = await ctx.newPage();
+        await page.goto(`${BASE}?scene=${scene}`);
+        await page.waitForSelector('h1');
+        await page.evaluate(() => document.fonts.ready);
+        const tag = `scene ${scene} ${w}x${h}`;
+        record(await has(page, testId), `${tag} reaches ${testId}`);
+        record((await page.getByTestId('replay-tag').count()) === 1, `${tag} shows RUN: REPLAY on the frame`);
+        await page.getByText('About this run').click();
+        const text = await page.locator('details.about').textContent();
+        record(/RUN: REPLAY/.test(text ?? '') && !/RUN: LIVE/.test(text ?? ''), `${tag} About this run says RUN: REPLAY`);
+        record(await noSideways(page), `${tag} no sideways scroll`);
+        if (shots) {
+          await page.getByText('About this run').click();
+          await page.evaluate(() => window.scrollTo(0, 0));
+          const file = `${task}-scene-${scene}-dark-${w}x${h}.png`;
+          await page.screenshot({ path: join(outDir, file) });
+          saved.push(file);
+        }
+        await ctx.close();
+      }
+    }
   } finally {
     await browser?.close();
     server.kill();

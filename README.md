@@ -36,6 +36,35 @@ Deploying to Cloudflare Pages is described in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 Try the "break it" step: after a repair, edit the amount and press Check. The check fails, names the amount and both values, and skips the simulated receiver. Revert, then Check, to get the pass back.
 
+## How to try it in one minute (keyboard only)
+
+1. Open the app. It starts on the first case, with the RETURNED stamp on the payment.
+2. Press **Tab** until "Review address" is highlighted, then **Enter**. The cursor moves to "Choose the town and country".
+3. **Tab** to Country and choose **Portugal (PT)**. Tab to Town and choose **Porto**. (On a select box, type the first letters or use the arrow keys.)
+4. **Tab** to "Confirm Porto and PT" and press **Enter**. Town and Country fill in, marked "SET BY A PERSON". The check has already run: 27 values unchanged, 2 changed, both by you, then "Passes this simulated check. Nothing is sent."
+5. Break it: Tab to **Edit** next to Amount and press Enter. Select the number (**Ctrl+A**), type `3100.00`, Tab to **Done**, press Enter. Both results now say "Not checked".
+6. Tab to **Check** and press Enter. The check fails in red: "FAILED. Amount: USD 310.00 to USD 3100.00, not on the repair list", with 26 unchanged and 3 changed. The simulated receiver is skipped, never passed.
+7. Tab to **Revert** (it sits in the red row) and press Enter. The amount goes back to 310.00 and the results say "Not checked" again.
+8. Tab to **Check** once more and press Enter. Back to "27 unchanged. 2 changed, both by you." and the pass.
+
+Use "Change case" in the header to open the other two cases. "Table view" lists every value before and after, with where each came from.
+
+## Recording a film (developers)
+
+Adding `?scene=` to the address opens the app already in one state. The scene replays the same actions a person would click, through the same code, and the page says RUN: REPLAY on the frame and under "About this run". Without the parameter the app is unchanged.
+
+| Scene | State |
+|---|---|
+| `f04-returned` | The returned instruction, as the app opens |
+| `f04-review` | Portugal and Porto chosen, ready to Confirm |
+| `f04-repaired` | Confirmed: 27 unchanged, 2 changed, the check passes |
+| `f04-failed` | Amount edited and checked: FAILED, Revert beside it |
+| `f04-reverted` | Reverted: "Not checked" until Check |
+| `f08` | The town was never supplied |
+| `f07` | Refused: a charges option the app does not read |
+
+Any action that changes something (Edit, Confirm, Check, a new case) turns the frame back into a live session; the theme toggle and the "Table view" do not.
+
 ## Limits
 
 - Synthetic data only. Every person, bank and account number is invented. Do not put real payment data into it.
