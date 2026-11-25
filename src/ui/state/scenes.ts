@@ -23,7 +23,7 @@ export const SCENES: Readonly<Record<SceneName, { caseKey: 'F04' | 'F08' | 'F07'
     actions: REPAIR_F04.slice(0, 3),
     describes: 'Review address pressed, Portugal and Porto chosen, ready to Confirm.',
   },
-  'f04-repaired': { caseKey: 'F04', actions: REPAIR_F04, describes: 'Confirmed: 27 unchanged, 2 changed, simulated check passes.' },
+  'f04-repaired': { caseKey: 'F04', actions: REPAIR_F04, describes: 'Confirmed, with the check passing (the counts come from the core).' },
   'f04-failed': {
     caseKey: 'F04',
     actions: [...REPAIR_F04, ...EDIT_AMOUNT, { type: 'check' }],

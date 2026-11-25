@@ -33,8 +33,12 @@ export const SCHEMA_ORDER: Readonly<Record<string, readonly string[]>> = Object.
   RmtInf: Object.freeze(['Ustrd']),
 });
 
+/** XML 1.0 forbids these characters even as escapes; each becomes the replacement character U+FFFD so the text stays well-formed and the loss is visible. */
+const NOT_XML = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g;
+
 export function escapeXmlText(s: string): string {
   return s
+    .replace(NOT_XML, '\uFFFD')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')

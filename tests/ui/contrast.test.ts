@@ -55,6 +55,9 @@ const PAIRS: [string, string, number][] = [
   ['chip-ink', 'chip-bg', 4.5],
   ['#4a2118', 'paper', 4.5], // the reason text on the card
   ['#2a1a0c', '#cfa456', 4.5], // primary button text on its darkest gold
+  ['#2a1a0c', 'paper', 4.5], // Revert (secondary button) text on parchment
+  ['#6b4a1f', 'paper', 3], // button borders on parchment
+  ['paper-ink', 'highlight', 4.5], // the highlighted source line
 ];
 
 const val = (theme: Record<string, string>, t: string) => (t.startsWith('#') ? t : (theme[t] as string));

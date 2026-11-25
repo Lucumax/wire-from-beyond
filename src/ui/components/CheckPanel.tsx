@@ -75,9 +75,12 @@ export function CheckPanel({ state, dispatch }: SectionProps) {
             <span className="amount-readout" data-testid="amount-readout">
               {ccy} {amount}
             </span>
-            <button type="button" className="quiet-button" data-testid="edit-amount" onClick={() => dispatch({ type: 'startEdit' })}>
-              Edit
-            </button>
+            {/* One edit at a time: after an edit the way back is Check, then Revert (Revert undoes the last edit only). */}
+            {!view.edited && (
+              <button type="button" className="quiet-button" data-testid="edit-amount" onClick={() => dispatch({ type: 'startEdit' })}>
+                Edit
+              </button>
+            )}
           </>
         ) : (
           <>

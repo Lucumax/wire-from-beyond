@@ -21,6 +21,11 @@ export function parseMt103(text: string): ParsedMessage {
     msg.parseErrors.push({ lineNo, message });
   };
 
+  // Control characters cannot be written into XML and are not MT characters: the message is not readable (R29, R19).
+  for (const l of lines) {
+    if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(l.text)) err(l.lineNo, 'The line holds a character that cannot be read');
+  }
+
   if (lines.length === 0) {
     err(1, 'The message is empty');
     return msg;

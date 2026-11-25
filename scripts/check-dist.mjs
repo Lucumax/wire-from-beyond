@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Checks that the built site in dist/ references nothing outside dist/ (wire-desk U36: static and local).
-// Resource references checked: HTML src/href, CSS url(), and JS strings that name a built asset path.
+// Resource references checked: HTML src/href/srcset, CSS url() and @import, JS strings that name a built asset path,
+// and absolute URLs passed to fetch, dynamic import, workers, XHR open and WebSocket.
 // Absolute http(s) or protocol-relative resource references fail. Plain text URLs inside JS (for example
 // a library's error-help link) are not resource loads and are not checked.
 // Usage: node scripts/check-dist.mjs [distDir]   (runs automatically after `npm run build`)
@@ -17,11 +18,20 @@ export function referencesIn(kind, text) {
   if (kind === 'css' || kind === 'html') {
     for (const m of text.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) refs.push(m[1]);
   }
+  if (kind === 'css' || kind === 'html') {
+    for (const m of text.matchAll(/@import\s+(?:url\(\s*)?["']?([^"');\s]+)/gi)) refs.push(m[1]);
+  }
+  if (kind === 'html') {
+    for (const m of text.matchAll(/\bsrcset\s*=\s*["']([^"']+)["']/gi)) for (const part of m[1].split(',')) refs.push(part.trim().split(/\s+/)[0]);
+  }
   if (kind === 'js') {
     for (const m of text.matchAll(/["'`](\/assets\/[^"'`]+)["'`]/g)) refs.push(m[1]);
+    // Absolute URLs that are actually loaded: fetch, dynamic import, workers, XHR.
+    for (const m of text.matchAll(/\b(?:fetch|import|importScripts|Worker|EventSource|WebSocket)\(\s*["'`]((?:https?|wss?):\/\/[^"'`]+|\/\/[^"'`]+)["'`]/g)) refs.push(m[1]);
+    for (const m of text.matchAll(/\.open\(\s*["'`][A-Z]+["'`]\s*,\s*["'`]((?:https?:)?\/\/[^"'`]+)["'`]/g)) refs.push(m[1]);
   }
   // Skip inline data, fragment references (also URL-encoded "%23", as used inside inline SVG data URLs) and URNs.
-  return refs.filter((r) => !r.startsWith('data:') && !r.startsWith('#') && !/^%23/i.test(r) && !r.startsWith('urn:'));
+  return [...new Set(refs)].filter((r) => !r.startsWith('data:') && !r.startsWith('#') && !/^%23/i.test(r) && !r.startsWith('urn:'));
 }
 
 /** Problems for one reference made from a file at fromDir inside distDir. */

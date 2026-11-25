@@ -22,6 +22,16 @@ describe('check-dist', () => {
     expect(referencesIn('css', "c{background:url(\"data:image/svg+xml,%3Crect filter='url(%23g)'/%3E\")}")).toEqual([]);
   });
 
+  it('finds @import, srcset, and absolute URLs that scripts load', () => {
+    expect(referencesIn('css', '@import url("https://fonts.example/a.css"); @import "./b.css";')).toEqual(['https://fonts.example/a.css', './b.css']);
+    expect(referencesIn('html', '<img srcset="/assets/a.webp 1x, https://cdn.example/b.webp 2x">')).toEqual(['/assets/a.webp', 'https://cdn.example/b.webp']);
+    expect(referencesIn('js', 'fetch("https://api.example/x");import("https://cdn.example/m.js");new Worker("//evil.example/w.js")')).toEqual([
+      'https://api.example/x',
+      'https://cdn.example/m.js',
+      '//evil.example/w.js',
+    ]);
+    expect(referencesIn('js', 'const help="https://react.dev/errors/1";const a="/assets/x.webp"')).toEqual(['/assets/x.webp']);
+  });
   it('passes a self-contained site', () => {
     const dir = site({
       'index.html': '<link rel="icon" href="/assets/seal.webp"><script type="module" src="/assets/app.js"></script>',

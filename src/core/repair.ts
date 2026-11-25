@@ -78,6 +78,14 @@ export function confirmRepair(
     throw new Error(`repair: unknown place entry ${placeEntryId}`);
   }
 
+  // Defence in depth (R13, R34): a proposal built by hand must still carry a valid country and a listed town.
+  const ctry = proposal.values[CTRY];
+  const twn = proposal.values[TWN];
+  if (ctry !== undefined && !isAlpha2(ctry)) throw new Error(`repair: not a valid country code: ${ctry}`);
+  if (twn !== undefined) {
+    const row = places.find((r) => r.id === placeEntryId);
+    if (!row || row.name !== twn || row.country !== ctry) throw new Error('repair: the town is not the chosen place-list entry for that country');
+  }
   const model = { ...translation.model, ...proposal.values };
   const written = new Set(paths);
   const provenance: Provenance[] = translation.provenance.filter((r) => !written.has(r.path));

@@ -1,4 +1,5 @@
 import { readCcyAmount, readDate } from './money';
+import { RULES } from './rules';
 import { TEXT } from './strings';
 import type { Limitation, Outcome, ParsedMessage, TagField } from './types';
 
@@ -70,6 +71,31 @@ export function decideOutcome(msg: ParsedMessage): Outcome {
     });
   }
 
+  // Every remaining INVALID check protects the mapper: it must never meet an input it cannot translate (R29).
+  const seen = new Set<string>();
+  for (const f of msg.fields) {
+    if (CORE_TAGS.has(f.tag) && seen.has(f.tag)) {
+      return stop('INVALID', { text: `Field ${f.tag} appears more than once`, tag: f.tag, lineNo: lineOf(f) });
+    }
+    seen.add(f.tag);
+  }
+  const f20 = find(':20:');
+  if (f20 && value(f20).trim() === '') {
+    return stop('INVALID', { text: 'Field :20: is empty', tag: ':20:', lineNo: lineOf(f20) });
+  }
+  if (RULES['bic12-to-bic11'](msg.senderBic ?? '') === null) {
+    return stop('INVALID', { text: 'The sender address in block 1 is not a valid bank code', tag: null, lineNo: 1 });
+  }
+  if (RULES['bic12-to-bic11'](msg.receiverBic ?? '') === null) {
+    return stop('INVALID', { text: 'The receiver address in block 2 is not a valid bank code', tag: null, lineNo: 1 });
+  }
+  for (const tag of [':52A:', ':57A:']) {
+    const f = find(tag);
+    // A line starting with "/" is a party identifier: outside the core subset (REFUSED below), not invalid.
+    if (f && !value(f).startsWith('/') && RULES['bic12-to-bic11'](value(f)) === null) {
+      return stop('INVALID', { text: `Field ${tag} does not hold a valid bank code: ${value(f)}`, tag, lineNo: lineOf(f) });
+    }
+  }
   // Step 2: REFUSED, first hit in order.
   const f23 = find(':23B:');
   if (f23 && value(f23) !== 'CRED') {
@@ -96,6 +122,12 @@ export function decideOutcome(msg: ParsedMessage): Outcome {
       tag: ':33B:',
       lineNo: lineOf(f33),
     });
+  }
+  for (const tag of [':52A:', ':57A:']) {
+    const f = find(tag);
+    if (f && value(f).startsWith('/')) {
+      return stop('REFUSED', { text: `Field ${tag} has a party identifier line, outside the core subset`, tag, lineNo: lineOf(f) });
+    }
   }
   const f71 = find(':71A:');
   if (f71) {

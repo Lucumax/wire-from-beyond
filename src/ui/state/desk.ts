@@ -1,5 +1,6 @@
 // Desk state, held in memory only. FROZEN after wire-desk task 1: change only through the orchestrator.
 // The reducer calls wire-core's public functions and nothing else computes a value, a diff or a count.
+import { contentHash } from '../../core/hash';
 import { runCase } from '../../core/pipeline';
 import { PLACES } from '../../core/places';
 import { RECEIVER_POLICY_V1 } from '../../core/receiver';
@@ -118,7 +119,9 @@ function reduceDesk(state: DeskState, action: DeskAction): DeskState {
     case 'cancel':
       return state.stage === 'reviewing' ? { ...state, stage: 'returned', choice: NO_CHOICE } : state;
     case 'startEdit': {
-      if (!state.session) return state;
+      if (!state.session || !state.repaired) return state;
+      // One edit at a time: Revert undoes the last edit only, so a second edit is refused until the first is reverted.
+      if (contentHash(state.session.current) !== contentHash(state.repaired.translation.model)) return state;
       return { ...state, draftAmount: state.session.current[AMOUNT_PATH] ?? '' };
     }
     case 'setDraft':

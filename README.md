@@ -14,7 +14,7 @@ All cases are made-up, and only the core fields are covered. The receiving bank 
 
 ## Run it locally
 
-You need Node.js 20 or later.
+Built and tested with Node.js 24 and npm 11.
 
 ```sh
 npm ci
