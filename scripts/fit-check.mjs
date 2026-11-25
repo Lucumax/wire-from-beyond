@@ -68,6 +68,19 @@ async function noSideways(page) {
   return page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
 }
 
+/** Open a page and wait for the title; reload once if headless Edge stalls on the first load (seen about once in 120 loads). */
+async function open(page, url) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      await page.goto(url, { timeout: 15000 });
+      await page.waitForSelector('h1', { timeout: 10000 });
+      await page.evaluate(() => document.fonts.ready);
+      return;
+    } catch (e) {
+      if (attempt === 1) throw e;
+    }
+  }
+}
 /** Click a test id; retry once if the browser stalls while scrolling it into view (seen once in headless Edge at 390 px). */
 async function click(page, id) {
   const el = page.getByTestId(id);
@@ -141,9 +154,7 @@ async function main() {
         for (const st of STATES) {
           const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: theme, reducedMotion: 'reduce' });
           const page = await ctx.newPage();
-          await page.goto(BASE);
-          await page.waitForSelector('h1');
-          await page.evaluate(() => document.fonts.ready);
+          await open(page, BASE);
           const reached = await st.go(page);
           const tag = `${st.name} ${theme} ${w}x${h}`;
           if (!reached) {
@@ -227,9 +238,7 @@ async function main() {
       for (const [scene, testId] of Object.entries(SCENE_EXPECT)) {
         const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: 'dark', reducedMotion: 'reduce' });
         const page = await ctx.newPage();
-        await page.goto(`${BASE}?scene=${scene}`);
-        await page.waitForSelector('h1');
-        await page.evaluate(() => document.fonts.ready);
+        await open(page, `${BASE}?scene=${scene}`);
         const tag = `scene ${scene} ${w}x${h}`;
         record(await has(page, testId), `${tag} reaches ${testId}`);
         record((await page.getByTestId('replay-tag').count()) === 1, `${tag} shows RUN: REPLAY on the frame`);
