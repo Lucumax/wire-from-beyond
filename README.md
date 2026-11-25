@@ -14,7 +14,7 @@ All cases are made-up, and only the core fields are covered. The receiving bank 
 
 ## Run it locally
 
-Built and tested with Node.js 24 and npm 11.
+You need Node.js 22.22.2 or later in the 22 line, 24.15.0 or later in the 24 line, or 26 and up (the test tools Vitest and jsdom require this; the project's `engines` field says the same). Built and tested with Node.js 24.18 and npm 11.
 
 ```sh
 npm ci

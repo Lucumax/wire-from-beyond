@@ -6,7 +6,7 @@ Source: Cloudflare docs, "Direct Upload" (developers.cloudflare.com/pages/get-st
 
 ## 1. Build (no login)
 
-From a clean checkout:
+Node.js 22.22.2 or later in the 22 line, 24.15.0 or later in the 24 line, or 26 and up (see `engines` in `package.json`; the build was tested with Node 24.18 and npm 11). From a clean checkout:
 
 ```sh
 npm ci
