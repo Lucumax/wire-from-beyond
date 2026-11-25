@@ -20,7 +20,8 @@ export function referencesIn(kind, text) {
   if (kind === 'js') {
     for (const m of text.matchAll(/["'`](\/assets\/[^"'`]+)["'`]/g)) refs.push(m[1]);
   }
-  return refs.filter((r) => !r.startsWith('data:') && !r.startsWith('#') && !r.startsWith('urn:'));
+  // Skip inline data, fragment references (also URL-encoded "%23", as used inside inline SVG data URLs) and URNs.
+  return refs.filter((r) => !r.startsWith('data:') && !r.startsWith('#') && !/^%23/i.test(r) && !r.startsWith('urn:'));
 }
 
 /** Problems for one reference made from a file at fromDir inside distDir. */

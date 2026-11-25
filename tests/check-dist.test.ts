@@ -18,6 +18,8 @@ describe('check-dist', () => {
   it('finds src, href and url() references', () => {
     expect(referencesIn('html', '<link href="/assets/a.css"><script src="./b.js"></script>')).toEqual(['/assets/a.css', './b.js']);
     expect(referencesIn('css', "a{background:url('/assets/p.webp')} b{background:url(data:x)}")).toEqual(['/assets/p.webp']);
+    // A filter reference inside an inline SVG data URL is not a file.
+    expect(referencesIn('css', "c{background:url(\"data:image/svg+xml,%3Crect filter='url(%23g)'/%3E\")}")).toEqual([]);
   });
 
   it('passes a self-contained site', () => {
