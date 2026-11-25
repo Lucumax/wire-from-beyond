@@ -92,6 +92,44 @@ async function click(page, id) {
   }
 }
 
+/** Words and shapes that must not appear in the first view (U23 plus the evidence strip's vocabulary). */
+const FIRST_VIEW_JARGON = [
+  /TwnNm/, /Ctry/, /CdtTrfTxInf/, /GrpHdr/, /pacs\.008/i, /MT103/i, /UETR/, /\bBIC\b/, /BICFI/, /allowlist/i, /provenance/i,
+  /absent-default/i, /[A-Za-z]+\/[A-Za-z@][A-Za-z]*\//, /:[0-9]{2}[A-Z]?:/, /core subset/i, /\bBEN\b/,
+  /property test/i, /fixtures?\b/i, /\.kiro/, /\.(?:ts|tsx|mjs|json|md)\b/, /spec requirement/i, /\bhook\b/i, /\bPR12\b/, /\bR37\b/, /HK1/, /docs\//, /scripts\//, /src\//,
+];
+
+/** The text a person can see without scrolling: every rendered text node whose box meets the viewport. */
+async function firstViewText(page) {
+  return page.evaluate(() => {
+    const out = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const text = (n.textContent ?? '').trim();
+      if (!text) continue;
+      const el = n.parentElement;
+      if (!el || ['SCRIPT', 'STYLE'].includes(el.tagName)) continue;
+      // Text inside a closed <details> is not shown, although this Edge still reports a box for it.
+      let hidden = false;
+      for (let a = el; a; a = a.parentElement) {
+        if (a.tagName === 'SUMMARY') break;
+        if (a.tagName === 'DETAILS' && !a.open) {
+          hidden = true;
+          break;
+        }
+      }
+      if (hidden) continue;
+      const style = getComputedStyle(el);
+      if (style.visibility === 'hidden' || style.display === 'none' || Number.parseFloat(style.opacity) === 0) continue;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      const r = range.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0 && r.top < window.innerHeight && r.bottom > 0 && r.left < window.innerWidth && r.right > 0) out.push(text);
+    }
+    return out.join('\n');
+  });
+}
+
 async function has(page, id) {
   return (await page.getByTestId(id).count()) > 0;
 }
@@ -163,6 +201,25 @@ async function main() {
             continue;
           }
           record(await noSideways(page), `no sideways scroll: ${tag}`);
+          // Finding 4: the first view is plain; the evidence strip sits below it and is fully visible once scrolled to.
+          {
+            await page.evaluate(() => window.scrollTo(0, 0));
+            const visible = await firstViewText(page);
+            const hits = FIRST_VIEW_JARGON.filter((r) => r.test(visible)).map((r) => r.source);
+            record(hits.length === 0, `first view has no technical words: ${tag}`, hits.join(' '));
+            const stripTop = await page.evaluate(() => document.querySelector('.evidence-strip')?.getBoundingClientRect().top ?? -1);
+            record(stripTop >= h, `evidence strip starts below the fold: ${tag}`, `top ${Math.round(stripTop)} of ${h}`);
+            await page.locator('.evidence-strip').scrollIntoViewIfNeeded();
+            await page.evaluate(() => document.querySelector('.evidence-strip')?.scrollIntoView({ block: 'center' }));
+            const cards = await page.locator('.evidence-card').evaluateAll((els) =>
+              els.map((e) => {
+                const r = e.getBoundingClientRect();
+                return r.top >= -1 && r.bottom <= window.innerHeight + 1 && r.left >= -1 && r.right <= window.innerWidth + 1;
+              }),
+            );
+            record(cards.length === 3 && cards.every(Boolean), `all three evidence cards fully visible when scrolled to: ${tag}`, cards.join(','));
+            await page.evaluate(() => window.scrollTo(0, 0));
+          }
           if (st.name === 'f04-returned') {
             await page.evaluate(() => window.scrollTo(0, 0));
             for (const id of ['slip-line-13', 'box-town', 'box-country', 'review']) {

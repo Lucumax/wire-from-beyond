@@ -35,3 +35,27 @@ export function plainZoneText(container: HTMLElement): string {
 export function jargonIn(text: string): string[] {
   return JARGON.filter((r) => r.test(text)).map((r) => r.source);
 }
+
+/** Extra words that must not appear anywhere in the first view (everything above the "How this check was built" strip). */
+export const FIRST_VIEW_JARGON: readonly RegExp[] = [
+  ...JARGON,
+  /property test/i, /fixtures?\b/i, /\.kiro/, /\.(?:ts|tsx|mjs|json|md)\b/, /spec requirement/i, /\bhook\b/i, /\bPR12\b/, /\bR37\b/, /HK1/, /docs\//, /scripts\//, /src\//,
+];
+
+/** Everything a person sees in the first view: the whole page except the strip, the footer, dialogs, the table view
+ *  and the collapsed full-comparison table (which name paths on purpose and are not part of the first view). */
+export function firstViewText(container: HTMLElement): string {
+  const clone = container.cloneNode(true) as HTMLElement;
+  for (const el of clone.querySelectorAll('.evidence-strip, .site-footer, dialog, #table-view, .all-values, svg, style, script')) el.remove();
+  // A closed <details> shows only its summary (for example the refused screen's "Technical detail" toggle).
+  for (const d of clone.querySelectorAll('details:not([open])')) for (const child of [...d.children]) if (child.tagName !== 'SUMMARY') child.remove();
+  const parts = [clone.textContent ?? ''];
+  for (const a of clone.querySelectorAll<HTMLElement>('[aria-label],[title],[alt]')) {
+    parts.push(a.getAttribute('aria-label') ?? '', a.getAttribute('title') ?? '', a.getAttribute('alt') ?? '');
+  }
+  return parts.join('\n');
+}
+
+export function firstViewJargonIn(text: string): string[] {
+  return FIRST_VIEW_JARGON.filter((r) => r.test(text)).map((r) => r.source);
+}
