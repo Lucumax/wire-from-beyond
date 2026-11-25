@@ -15,7 +15,8 @@
     "fit-check": "node scripts/fit-check.mjs",
     "preview": "vite preview",
     "postbuild": "node scripts/check-dist.mjs",
-    "check-dist": "node scripts/check-dist.mjs"
+    "check-dist": "node scripts/check-dist.mjs",
+    "preview-check": "node scripts/preview-check.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
