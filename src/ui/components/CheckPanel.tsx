@@ -27,7 +27,7 @@ export function CheckPanel({ state, dispatch }: SectionProps) {
   const dash = '(absent)';
 
   return (
-    <section className="check" aria-labelledby="check-title">
+    <section className={view.failed ? 'check is-failed' : 'check'} aria-labelledby="check-title">
       <h3 id="check-title" tabIndex={-1} ref={heading} data-zone="plain">
         Compared with the original translation
       </h3>
@@ -37,7 +37,7 @@ export function CheckPanel({ state, dispatch }: SectionProps) {
       {view.failRow && (
         <div className="fail-row" data-testid="fail-row" role="status" data-zone="plain">
           <strong>{view.failRow.text}</strong>
-          <button type="button" className="quiet-button" data-testid="revert" onClick={() => dispatch({ type: 'revert' })}>
+          <button type="button" className="secondary" data-testid="revert" onClick={() => dispatch({ type: 'revert' })}>
             Revert
           </button>
         </div>
@@ -67,16 +67,8 @@ export function CheckPanel({ state, dispatch }: SectionProps) {
           <img className={reduced ? 'seal' : 'seal is-pressing'} src="/assets/seal_wax_C3.webp" alt="" data-testid="seal" />
         )}
       </div>
-      <p className="note" data-zone="plain">
-        {LS.keptAddressLines}
-      </p>
-      {view.pass && !view.edited && (
-        <p className="note" data-testid="build-line" data-zone="plain">
-          {buildStatusLine()}
-        </p>
-      )}
 
-      <div className="amount-row" data-zone="plain">
+      <div className="amount-row" data-testid="amount-row" data-zone="plain">
         <span className="amount-label">Amount</span>
         {draft === null ? (
           <>
@@ -122,6 +114,14 @@ export function CheckPanel({ state, dispatch }: SectionProps) {
         </button>
       )}
 
+      <p className="note" data-zone="plain">
+        {LS.keptAddressLines}
+      </p>
+      {view.pass && !view.edited && (
+        <p className="note" data-testid="build-line" data-zone="plain">
+          {buildStatusLine()}
+        </p>
+      )}
       {!view.notChecked && (
         <details className="all-values">
           <summary>View full comparison</summary>

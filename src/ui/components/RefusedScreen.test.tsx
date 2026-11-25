@@ -31,6 +31,12 @@ describe('RefusedScreen', () => {
     expect(screen.getByTestId('limitation')).toHaveTextContent('BEN needs :71F:, outside the core subset');
   });
 
+  it('no empty leather strip under the refused screen', async () => {
+    const { screen, container } = await toF07();
+    expect(screen.queryByTestId('rail')).toBeNull();
+    expect(container.querySelector('.rail')).toBeNull();
+  });
+
   it('focus moves to the refused heading', async () => {
     const { screen } = await toF07();
     expect(screen.getByRole('heading', { level: 2, name: /Refused:/ })).toHaveFocus();

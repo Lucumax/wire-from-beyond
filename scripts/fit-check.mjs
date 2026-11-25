@@ -4,6 +4,7 @@
 //
 // Usage: node scripts/fit-check.mjs [--task T1] [--shots] [--skip-build]
 //   --task   prefix for screenshot names (default "check")
+//   --prod   assert the production build line (3 of 3); use after `npm run build` with --skip-build
 //   --shots  save screenshots of every reachable state to docs/screens/ (or --out <folder>)
 //
 // data-testid contract (later tasks must keep these):
@@ -20,6 +21,8 @@ const args = process.argv.slice(2);
 const task = args.includes('--task') ? args[args.indexOf('--task') + 1] : 'check';
 const shots = args.includes('--shots');
 const skipBuild = args.includes('--skip-build');
+// --prod: the site was built by `npm run build` (not the dev server); also assert the build line says 3 of 3.
+const prod = args.includes('--prod');
 const outArg = args.includes('--out') ? args[args.indexOf('--out') + 1] : 'docs/screens';
 const PORT = 4179;
 const BASE = `http://localhost:${PORT}/`;
@@ -65,6 +68,17 @@ async function noSideways(page) {
   return page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
 }
 
+/** Click a test id; retry once if the browser stalls while scrolling it into view (seen once in headless Edge at 390 px). */
+async function click(page, id) {
+  const el = page.getByTestId(id);
+  try {
+    await el.click({ timeout: 10000 });
+  } catch {
+    await el.scrollIntoViewIfNeeded();
+    await el.click({ timeout: 10000 });
+  }
+}
+
 async function has(page, id) {
   return (await page.getByTestId(id).count()) > 0;
 }
@@ -73,11 +87,11 @@ async function has(page, id) {
 
 async function toRepaired(page) {
   if (!(await has(page, 'review'))) return false;
-  await page.getByTestId('review').click();
+  await click(page, 'review');
   if (!(await has(page, 'select-country'))) return false;
   await page.getByTestId('select-country').selectOption('PT');
   if (await has(page, 'select-town')) await page.getByTestId('select-town').selectOption('pt-porto');
-  await page.getByTestId('confirm').click();
+  await click(page, 'confirm');
   return has(page, 'counts-line');
 }
 
@@ -85,8 +99,8 @@ async function toFailed(page) {
   if (!(await toRepaired(page)) || !(await has(page, 'edit-amount'))) return false;
   await page.getByTestId('edit-amount').click();
   await page.getByTestId('amount-input').fill('3100.00');
-  await page.getByTestId('apply-amount').click();
-  await page.getByTestId('run-check').click();
+  await click(page, 'apply-amount');
+  await click(page, 'run-check');
   return has(page, 'fail-row');
 }
 
@@ -152,7 +166,35 @@ async function main() {
               await page.keyboard.press('Enter');
             }
           }
+          if (prod && st.name === 'f04-repaired') {
+            const line = await page.getByTestId('build-line').textContent();
+            record(/^Hand-written expected values: checked in the build, 3 of 3 cases/.test(line ?? ''), `production build line reads 3 of 3: ${tag}`, line ?? 'missing');
+          }
           if (st.name === 'f04-failed') {
+            // At 1440x900 the whole failed state fits in the first view (Walter's T8 review).
+            if (w >= 1100) {
+              await page.evaluate(() => window.scrollTo(0, 0));
+              for (const id of ['fail-row', 'revert', 'counts-line', 'ticks', 'receiver-line', 'amount-row']) {
+                const b = await box(page, id);
+                record(inViewport(b, w, h), `failed state shows ${id} without scrolling: ${tag}`, b ? `bottom ${Math.round(b.y + b.height)} of ${h}` : 'missing');
+              }
+            }
+            // Revert is a real button: at least 44 px high, reachable by Tab, with a visible focus ring.
+            const rb = await box(page, 'revert');
+            record(rb !== null && rb.height >= 44, `Revert is at least 44 px high: ${tag}`, rb ? `${Math.round(rb.height)} px` : 'missing');
+            await page.evaluate(() => (document.activeElement instanceof HTMLElement ? document.activeElement : null)?.blur());
+            let reachedRevert = false;
+            for (let i = 0; i < 80 && !reachedRevert; i++) {
+              await page.keyboard.press('Tab');
+              reachedRevert = await page.evaluate(() => document.activeElement?.getAttribute('data-testid') === 'revert');
+            }
+            const ring = reachedRevert
+              ? await page.evaluate(() => {
+                  const s = getComputedStyle(document.activeElement);
+                  return s.outlineStyle !== 'none' && Number.parseFloat(s.outlineWidth) >= 2;
+                })
+              : false;
+            record(reachedRevert && ring, `Revert reachable by Tab with a visible focus ring: ${tag}`);
             await page.getByTestId('fail-row').scrollIntoViewIfNeeded();
             const fr = await box(page, 'fail-row');
             const rv = await box(page, 'revert');

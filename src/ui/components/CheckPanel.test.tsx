@@ -10,6 +10,33 @@ async function toRepaired(u: ReturnType<typeof renderApp>) {
   await u.user.click(u.screen.getByTestId('confirm'));
 }
 
+describe('Revert button', () => {
+  it('is a real secondary button inside the FAILED row, reachable by keyboard and not hidden', async () => {
+    const { reach } = await import('../../../tests/ui/states');
+    const { user, screen } = await reach('f04-failed');
+    const revert = screen.getByTestId('revert');
+    expect(revert.tagName).toBe('BUTTON');
+    expect(revert).toHaveClass('secondary');
+    expect(revert).not.toBeDisabled();
+    expect(revert).toBeVisible();
+    expect(screen.getByTestId('fail-row')).toContainElement(revert);
+    revert.focus();
+    expect(revert).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(screen.queryByTestId('fail-row')).toBeNull();
+    expect(screen.getByTestId('counts-line')).toHaveTextContent('Not checked');
+  });
+
+  it('the failed state keeps the amount row after the receiver line', async () => {
+    const { reach } = await import('../../../tests/ui/states');
+    const { screen } = await reach('f04-failed');
+    const order = ['fail-row', 'counts-line', 'ticks', 'receiver-line', 'amount-row'].map((id) => screen.getByTestId(id));
+    for (let i = 1; i < order.length; i++) {
+      expect(order[i - 1]!.compareDocumentPosition(order[i]!) & Node.DOCUMENT_POSITION_FOLLOWING, `element ${i}`).toBeTruthy();
+    }
+  });
+});
+
 describe('CheckPanel', () => {
   it('27 unchanged. 2 changed, both by you. from the core', async () => {
     const u = renderApp();

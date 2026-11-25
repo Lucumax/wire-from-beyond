@@ -1,14 +1,14 @@
-.check { display: grid; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--brass-line); min-width: 0; }
-.check h3 { margin: 0; font: italic 400 20px var(--serif); outline: none; }
+.check { display: grid; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--brass-line); min-width: 0; }
+.check h3 { margin: 0; font: italic 400 19px var(--serif); outline: none; }
 .check p { margin: 0; }
 .check .provenance { font-size: 12px; opacity: .75; }
 .check .note, .check .hint { font-size: 13px; opacity: .85; }
 .fail-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; width: 100%; box-sizing: border-box;
   background: var(--fail-bg); border: 1px solid var(--fail-line); color: var(--fail); border-radius: 3px; padding: 8px 12px; }
 .fail-row strong { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
-.fail-row .quiet-button { flex: 0 0 auto; }
+.fail-row .secondary { flex: 0 0 auto; }
 .verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; }
-.verdict-text { display: grid; gap: 10px; flex: 1 1 280px; min-width: 0; }
+.verdict-text { display: grid; gap: 8px; flex: 1 1 280px; min-width: 0; }
 .comparison { font: 400 clamp(22px, 2.35vw, 34px) var(--serif); font-variant-numeric: tabular-nums; line-height: 1.15; }
 .ticks { list-style: none; margin: 0; padding: 0; display: flex; gap: 3px; }
 .tick { flex: 1 1 0; min-width: 0; height: 7px; border-bottom: 2px solid var(--brass-line); }
@@ -35,3 +35,18 @@
 .motion .seal.is-pressing { animation: seal-press 320ms ease-out both; }
 @media (max-width: 700px) { .seal { width: 110px; } .verdict { flex-direction: column; align-items: flex-start; } }
 @media (prefers-reduced-motion: reduce) { .motion .ticks.is-filling .tick, .motion .seal.is-pressing { animation: none; } }
+
+/* Revert: the button the "break it" moment depends on. Secondary style, same weight as Review address. */
+.secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; min-width: 132px; padding: 6px 22px;
+  color: #2a1a0c; background: linear-gradient(var(--paper-wash), var(--paper-wash)), var(--parchment) center / cover, var(--paper);
+  border: 2px solid #6b4a1f; border-radius: 6px; box-shadow: 0 3px 8px rgba(0, 0, 0, .35); font: 600 20px/1.2 var(--serif); white-space: nowrap; cursor: pointer; }
+.secondary:hover { filter: brightness(1.06); }
+.secondary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* Failed state: one-line counts and tight spacing so the row, Revert, counts, ticks, receiver and amount fit at 1440x900. */
+.check.is-failed .comparison { font-size: clamp(20px, 1.9vw, 27px); }
+.app[data-stage='repaired'] .panel { padding-top: 20px; padding-bottom: 16px; }
+.app[data-stage='repaired'] .box dt { font-size: 19px; margin-bottom: 4px; }
+.app[data-stage='repaired'] .box dd { min-height: 46px; }
+.app[data-stage='repaired'] .box.is-filled dd { font-size: 25px; }
+@media (max-width: 700px) { .fail-row .secondary { width: 100%; } }

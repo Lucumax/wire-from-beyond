@@ -68,7 +68,7 @@ export function App({ instant }: { instant: Instant }) {
         </main>
         <EvidenceStrip {...props} />
         <Footer {...props} />
-        <div className="rail" aria-hidden="true" />
+        {translated && <div className="rail" data-testid="rail" aria-hidden="true" />}
       </div>
       <ChangeCase {...props} />
       <DetailPanel {...props} />
