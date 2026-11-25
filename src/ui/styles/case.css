@@ -39,3 +39,10 @@
 }
 .case-dialog .case-option[aria-current='true'] { border-color: var(--brass); }
 .case-dialog .case-option small { color: var(--muted); font-size: 12px; }
+
+/* Technical detail toggle on the refused screen (keyboard: Tab to the summary, Enter). */
+.refused .technical { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--brass-line); }
+.refused .technical > summary { width: fit-content; cursor: pointer; color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.refused .technical dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin-top: 8px; }
+.refused .technical dt { color: var(--muted); }
+.refused .technical dd { font-family: var(--mono, monospace); font-size: 14px; color: var(--ink); }

@@ -52,8 +52,9 @@ Sources: `.kiro/steering/*.md`, `.kiro/specs/wire-core/*`, `docs/locked-strings.
 
 ### U7 Refused and invalid screen
 
-1. WHEN the outcome is REFUSED or INVALID THE SYSTEM SHALL show the named limitation in plain words, the core's original limitation text with its tag and line, and the next action "Choose another case" (which opens the case list), and SHALL show no payment card, no repair and no check. Never a blank screen.
-2. For F07 the heading SHALL read "Refused: this message has a charges line the app does not read (BEN needs :71F:)".
+1. WHEN the outcome is REFUSED or INVALID THE SYSTEM SHALL show the limitation in plain words with no tag codes and no "core subset", the sentence "... so the translation stopped. Nothing was changed.", and the next action "Choose another case" (which opens the case list), and SHALL show no payment card, no repair and no check. Never a blank screen.
+2. THE SYSTEM SHALL keep the core's exact limitation (tag, line and text, for F07 ":71A: on line 16" and "BEN needs :71F:, outside the core subset") behind a keyboard-accessible "Technical detail" toggle, outside the plain zone. (Changed Nov 24 from Walter's review of the T8 screens; the earlier F07 heading named "BEN needs :71F:" in the first view.)
+3. For F07 the heading SHALL read "Refused: this payment uses a charges option the app does not read".
 
 ### U8 Table view and contrast
 

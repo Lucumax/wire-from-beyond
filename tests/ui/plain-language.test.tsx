@@ -22,5 +22,7 @@ describe('plain language', () => {
   it('the jargon check catches a planted path', () => {
     expect(jargonIn('CdtTrfTxInf/Cdtr/PstlAdr/TwnNm')).not.toEqual([]);
     expect(jargonIn('the allowlist')).toEqual(['allowlist']);
+    expect(jargonIn(':71A: is on line 16')).not.toEqual([]);
+    expect(jargonIn('outside the core subset')).not.toEqual([]);
   });
 });

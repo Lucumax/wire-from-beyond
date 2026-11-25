@@ -17,6 +17,7 @@ export function renderApp(opts: { dark?: boolean; reducedMotion?: boolean } = {}
 export const JARGON: readonly RegExp[] = [
   /TwnNm/, /Ctry/, /CdtTrfTxInf/, /GrpHdr/, /pacs\.008/i, /MT103/i, /UETR/, /\bBIC\b/, /BICFI/, /allowlist/i,
   /provenance/i, /absent-default/i, /[A-Za-z]+\/[A-Za-z@][A-Za-z]*\//,
+  /:[0-9]{2}[A-Z]?:/, /core subset/i, /\bBEN\b/,
 ];
 
 /** Visible text and accessible names inside every [data-zone="plain"] element. */

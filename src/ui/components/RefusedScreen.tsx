@@ -1,8 +1,32 @@
-// Shown when the message was refused or could not be read: no card, no repair, no check.
+// Shown when the message was refused or could not be read: no card, no repair, no check (U7).
+// The first view is plain words only; the exact limitation (tag, line, core text) sits behind "Technical detail".
 import { useEffect, useRef } from 'react';
 import { LS, TEXT } from '../../core/strings';
+import type { Limitation } from '../../core/types';
 import '../styles/case.css';
 import type { SectionProps } from './types';
+
+const NOTHING_CHANGED = 'Nothing was changed.';
+
+/** Plain heading and sentence for a stop outcome. Chosen by the kind of limitation, never showing its codes. */
+export function plainRefusal(kind: 'REFUSED' | 'INVALID', lim: Limitation): { heading: string; sentence: string } {
+  if (kind === 'INVALID') {
+    return {
+      heading: 'This message cannot be read',
+      sentence: `A required line is missing or cannot be read, so the translation stopped. ${NOTHING_CHANGED}`,
+    };
+  }
+  if (lim.tag === ':71A:') {
+    return {
+      heading: 'Refused: this payment uses a charges option the app does not read',
+      sentence: `This payment uses a charges option the app does not read, so the translation stopped. ${NOTHING_CHANGED}`,
+    };
+  }
+  return {
+    heading: 'Refused: this payment uses something the app does not read',
+    sentence: `This payment uses something the app does not read, so the translation stopped. ${NOTHING_CHANGED}`,
+  };
+}
 
 export function RefusedScreen({ state, dispatch }: SectionProps) {
   const heading = useRef<HTMLHeadingElement>(null);
@@ -12,35 +36,51 @@ export function RefusedScreen({ state, dispatch }: SectionProps) {
     if (shown) heading.current?.focus();
   }, [shown, state.loadId]);
   if (outcome.kind === 'TRANSLATED') return null;
+
   const lim = outcome.limitation;
   const refused = outcome.kind === 'REFUSED';
-  const title = !refused
-    ? 'This message cannot be read'
-    : lim.tag === ':71A:'
-      ? `Refused: this message has a charges line the app does not read (${lim.text.split(',')[0]})`
-      : 'Refused: this message uses something the app does not read';
-  const sentence =
+  const { heading: title, sentence } = plainRefusal(outcome.kind, lim);
+  const where =
     lim.tag !== null && lim.lineNo !== null
-      ? `${lim.tag} is on line ${lim.lineNo}. The translation stopped at that line.`
+      ? `${lim.tag} on line ${lim.lineNo}`
       : lim.lineNo !== null
-        ? `The problem is on line ${lim.lineNo}. The translation stopped at that line.`
-        : lim.tag !== null
-          ? `The problem is in ${lim.tag}. The translation stopped there.`
-          : 'The translation stopped.';
+        ? `line ${lim.lineNo}`
+        : lim.tag;
+
   return (
-    <section className="refused" data-testid="refused" data-zone="plain" aria-labelledby="refused-title">
-      <p className="refused-label">
-        <span>{refused ? 'Instruction refused' : 'Message not read'}</span>
-        <span className="tag">{LS.madeUpExample}</span>
-      </p>
-      <h2 id="refused-title" tabIndex={-1} ref={heading}>
-        {title}
-      </h2>
-      <p>{sentence}</p>
-      <p data-testid="limitation">{lim.text}</p>
-      <button type="button" className="primary" onClick={() => dispatch({ type: 'openCaseList' })}>
-        {TEXT.chooseAnotherCase}
-      </button>
+    <section className="refused" data-testid="refused" aria-labelledby="refused-title">
+      <div data-zone="plain">
+        <p className="refused-label">
+          <span>{refused ? 'Instruction refused' : 'Message not read'}</span>
+          <span className="tag">{LS.madeUpExample}</span>
+        </p>
+        <h2 id="refused-title" tabIndex={-1} ref={heading}>
+          {title}
+        </h2>
+        <p data-testid="refused-sentence">{sentence}</p>
+        <button type="button" className="primary" onClick={() => dispatch({ type: 'openCaseList' })}>
+          {TEXT.chooseAnotherCase}
+        </button>
+      </div>
+      <details className="technical" data-testid="technical-detail">
+        <summary>Technical detail</summary>
+        <dl>
+          {where !== null && (
+            <div>
+              <dt>Where</dt>
+              <dd data-testid="limitation-where">{where}</dd>
+            </div>
+          )}
+          <div>
+            <dt>Limitation</dt>
+            <dd data-testid="limitation">{lim.text}</dd>
+          </div>
+          <div>
+            <dt>Outcome</dt>
+            <dd>{outcome.kind}</dd>
+          </div>
+        </dl>
+      </details>
     </section>
   );
 }
