@@ -3,7 +3,7 @@
   "hooks": [
     {
       "name": "HK1 fixture guard",
-      "description": "Blocks write tools that target fixtures/ or expected/ and logs each event (names only) to docs/kiro-log.md.",
+      "description": "Meant to block write tools that target fixtures/ or expected/ (exit code 2) and to log each event, key names only, to docs/kiro-log.md. Not yet seen firing in a live session.",
       "trigger": "PreToolUse",
       "matcher": "write",
       "enabled": true,

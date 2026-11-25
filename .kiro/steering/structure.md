@@ -12,10 +12,10 @@ inclusion: always
 /src/ui/                         return desk: returned instruction, side by side, repair, check, "how this check was built", receipt print view, detail panel, table view
 /src/data/                       place list, receiver policy, return reasons, mapping table
 /powers/payment-migration-safety/  the Kiro power (skills only)
-/fixtures/mt103/                 synthetic inputs (F01, F04, F06, F07, F08)        READ-ONLY for the agent (hook-enforced)
-/expected/returns/               hand-written expected values (the only location)   READ-ONLY for the agent (hook-enforced)
+/fixtures/mt103/                 synthetic inputs (F01, F04, F06, F07, F08)        READ-ONLY for the agent by steering rule (HK1 hook written to guard them, not yet seen firing)
+/expected/returns/               hand-written expected values (the only location)   READ-ONLY for the agent by steering rule (HK1 hook written to guard them, not yet seen firing)
 /tests/cases/                    small edge-case inputs Kiro writes (not fixtures)
-/docs/                           kiro-diary.md (typed by Walter), kiro-log.md (appended by hooks), schema-version.md, dependencies.md
+/docs/                           kiro-diary.md (kept by the agent), kiro-log.md (written by the HK1 script when the hook fires; no event lines yet), dependencies.md, DEPLOY.md, KIRO_USAGE.md
 /scripts/                        hook scripts (guard-fixtures, log-event)
 ```
 

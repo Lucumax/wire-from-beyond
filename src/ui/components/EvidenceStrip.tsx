@@ -1,4 +1,5 @@
-// How this check was built (U21). Renders for every case; it names repo files on purpose, so it is not in the plain zone.
+// How this check was built (U21, U27). Renders for every case and names repo files on purpose, so it is not in the plain zone:
+// it sits below the task area, just under the fold at 1440x900 and 390x844 (see app.css, #desk min-height).
 import { UI } from '../strings';
 import '../styles/evidence.css';
 import type { SectionProps } from './types';
@@ -16,8 +17,8 @@ export const EVIDENCE_CARDS = [
   },
   {
     label: 'Hook \u00b7 HK1',
-    sentence: 'Guard the fixtures and the expected values.',
-    paths: ['.kiro/hooks/hk1-fixture-guard.json', 'scripts/guard-fixtures.mjs'],
+    sentence: 'Meant to stop the agent writing to the sample payment files and the prepared answers. What it did when tried live is written up in docs/KIRO_USAGE.md.',
+    paths: ['.kiro/hooks/hk1-fixture-guard.json', 'scripts/guard-fixtures.mjs', 'docs/KIRO_USAGE.md'],
   },
 ] as const;
 
