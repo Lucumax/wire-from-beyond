@@ -6,6 +6,10 @@ A made-up payment written in an old bank format comes back from a simulated rece
 
 All cases are made-up, and only the core fields are covered. The receiving bank is simulated. Nothing is sent.
 
+- Try it live: https://lucumax.github.io/wire-from-beyond/
+- Demo video (2:42): https://youtu.be/daWJBjELuv8
+- Kiroween 2026 entry (Resurrection): https://devpost.com/software/wire-from-beyond
+
 ## How it works
 
 1. The app reads the old message and translates it to the new format, noting where every value came from.
