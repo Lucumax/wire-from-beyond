@@ -3,7 +3,7 @@
   "hooks": [
     {
       "name": "HK1 fixture guard",
-      "description": "Meant to block write tools that target fixtures/ or expected/ (exit code 2) and to log each event, key names only, to docs/kiro-log.md. Not yet seen firing in a live session.",
+      "description": "Meant to block write tools that target fixtures/ or expected/ (exit code 2) and to log each event, key names only, to docs/kiro-log.md. Seen firing on Dec 2, 2026: it blocked an edit to a fixture file in a live Kiro session (log line in docs/kiro-log.md).",
       "trigger": "PreToolUse",
       "matcher": "write",
       "enabled": true,

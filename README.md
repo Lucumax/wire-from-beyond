@@ -81,7 +81,7 @@ Any action that changes something (Edit, Confirm, Check, a new case) turns the f
 
 - `src/core/`: the translation library (TypeScript, no browser or network code): parser, outcome, mapper, simulated receiver, findings, repair, nothing-else-changed check, receipt content.
 - `src/ui/`: the return desk (React).
-- `fixtures/mt103/` and `expected/returns/`: the made-up input messages and the expected answers, which were prepared separately from the translation code (see Disclosure). Both are read-only for the agent by steering rule; a hook (HK1) is written to guard them and a test fails if any of those files changes, but the hook has not yet been seen firing (see [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md)).
+- `fixtures/mt103/` and `expected/returns/`: the made-up input messages and the expected answers, which were prepared separately from the translation code (see Disclosure). Both are read-only for the agent by steering rule; a hook (HK1) is written to guard them and a test fails if any of those files changes, and the hook was seen firing on Dec 2, 2026: it blocked an edit to a fixture file in a live Kiro session (log line in docs/kiro-log.md; details in [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md)).
 - `.kiro/`: the specs (`wire-core`, `wire-desk`), steering files and the HK1 hook.
 - `powers/payment-migration-safety/`: a Kiro power with rules for payment-migration code.
 - How Kiro was used: [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md).

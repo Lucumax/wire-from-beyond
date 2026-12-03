@@ -45,8 +45,8 @@ What actually happened:
 - The first version followed the brief's "exit 1". Kiro's hook docs say only exit code 2 blocks a Pre Tool Use action; the script was changed to exit 2.
 - Probe 1 (same session) and probe 2 (new session): the agent's edit of `fixtures/hook-probe.txt` went through both times. Not blocked, no warning, and no line in `docs/kiro-log.md`. The hook did not run.
 - The file format was then checked against the docs: `timeout` sat inside `action` instead of on the hook (the `createHook` tool had written it that way), the matcher was a hand-made regex instead of the documented `write` tag, and `enabled` was missing. All three were fixed. The script has its own test (five piped payloads, no fixture touched).
-- `docs/kiro-log.md` has no event lines at the time of writing. HK1 has not been seen to block or log anything in a live session. Until it is, the read-only rule rested on the agent following the steering, backed by the fixture manifest test, which would fail on any changed byte.
-- **Live result of the hook: pending.** Walter is running the live test (an agent edit of a throwaway file under `fixtures/` in a fresh session) on Nov 24, and this bullet will be replaced with what happened: blocked, warned only, or edited, and the log line if any. Nothing in this repo claims the hook works until that result is written here. The evidence card on the app's page and the steering file `structure.md` say the same.
+- Until the live result below, `docs/kiro-log.md` had no event lines, and the read-only rule rested on the agent following the steering, backed by the fixture manifest test, which would fail on any changed byte.
+- **Live result of the hook:** seen firing on Dec 2, 2026: it blocked an edit to a fixture file in a live Kiro session (log line in docs/kiro-log.md). The log line is `2026-12-03T00:41:45.846Z | HK1 | str_replace | keys: path,oldStr,newStr,replace_all | blocked`, and `fixtures/hook-probe.txt` was not changed. This is one blocked `str_replace` on one probe file. It was not tested with other write tools, and a shell command such as Set-Content can still write to `fixtures/`.
 
 ## The power
 
