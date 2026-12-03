@@ -1,0 +1,29 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "7.1 One vibe-mode chat session of about 15 minutes: paste U14 to U16, build `ReceiptView` (print CSS) from `buildReceipt`, then run the tests. Log it in `docs/kiro-diary.md` as the vibe session.": [
+      {
+        "executionId": "fa08c2c1-ac87-4897-b1e5-2ce99501a6f8",
+        "chatSessionId": "sess_52fb293e-ba67-43ef-8e68-74cc162fb362",
+        "timestamp": 1796259187932
+      },
+      {
+        "executionId": "fa08c2c1-ac87-4897-b1e5-2ce99501a6f8",
+        "chatSessionId": "sess_52fb293e-ba67-43ef-8e68-74cc162fb362",
+        "timestamp": 1796259191660
+      },
+      {
+        "executionId": "fa08c2c1-ac87-4897-b1e5-2ce99501a6f8",
+        "chatSessionId": "sess_52fb293e-ba67-43ef-8e68-74cc162fb362",
+        "timestamp": 1796259347651
+      }
+    ],
+    "7. Printable receipt (vibe mode, outside the spec flow)": [
+      {
+        "executionId": "fa08c2c1-ac87-4897-b1e5-2ce99501a6f8",
+        "chatSessionId": "sess_52fb293e-ba67-43ef-8e68-74cc162fb362",
+        "timestamp": 1796259347727
+      }
+    ]
+  }
+}

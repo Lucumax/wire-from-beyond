@@ -49,8 +49,8 @@ Each task ends with the whole suite green, `npx tsc --noEmit` clean and `npm run
     - Tests: `EvidenceStrip.test.tsx` "every named path exists in the repo"; `Footer.test.tsx` "LS-20 exact text"; `tests/build-status.test.ts` "writes k and the line from the coverage result".
   - _Requirements: U9.2, U21 (build line), U27, U28_
 
-- [ ] 7. Printable receipt (vibe mode, outside the spec flow)
-  - [ ] 7.1 One vibe-mode chat session of about 15 minutes: paste U14 to U16, build `ReceiptView` (print CSS) from `buildReceipt`, then run the tests. Log it in `docs/kiro-diary.md` as the vibe session.
+- [x] 7. Printable receipt (vibe mode, outside the spec flow)
+  - [x] 7.1 One vibe-mode chat session of about 15 minutes: paste U14 to U16, build `ReceiptView` (print CSS) from `buildReceipt`, then run the tests. Log it in `docs/kiro-diary.md` as the vibe session.
     - Tests: `ReceiptView.test.tsx` "F04 receipt after a pass", "edited output shows Not checked", "F08 first line says the town is left unresolved".
   - _Requirements: U14, U15, U16_
 

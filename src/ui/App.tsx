@@ -13,6 +13,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { PaymentCard } from './components/PaymentCard';
 import { QuietLine } from './components/QuietLine';
+import { PrintReceipt } from './components/ReceiptView';
 import { RefusedScreen } from './components/RefusedScreen';
 import { RepairPanel } from './components/RepairPanel';
 import { ReviewAction } from './components/ReviewAction';
@@ -70,6 +71,7 @@ export function App({ instant, scene = null }: { instant: Instant; scene?: Scene
             <RefusedScreen {...props} />
           )}
         </main>
+        <PrintReceipt {...props} />
         <EvidenceStrip {...props} />
         <Footer {...props} />
         {translated && <div className="rail" data-testid="rail" aria-hidden="true" />}

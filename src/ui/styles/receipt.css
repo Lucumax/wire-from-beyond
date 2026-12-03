@@ -1,0 +1,19 @@
+/* Repair receipt: shown only when printing (U14). */
+.print-control { display: flex; justify-content: flex-end; padding: 8px 0; }
+.receipt { display: none; }
+
+@media print {
+  body > :not(.receipt) { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .receipt {
+    display: block;
+    font: 11pt/1.4 Georgia, serif;
+    color: #000;
+    background: #fff;
+  }
+  .receipt h1 { font-size: 16pt; margin: 0 0 12pt; }
+  .receipt h2 { font-size: 12pt; margin: 12pt 0 4pt; border-bottom: 1px solid #000; break-after: avoid; }
+  .receipt ul { list-style: none; margin: 0; padding: 0; }
+  .receipt li { font-family: 'Courier New', monospace; font-size: 9.5pt; overflow-wrap: anywhere; break-inside: avoid; }
+  .receipt section { break-inside: avoid-page; }
+}

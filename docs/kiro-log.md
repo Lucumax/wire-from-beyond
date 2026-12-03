@@ -9,3 +9,9 @@ Appended by scripts/guard-fixtures.mjs. Format: time | hook | tool | keys presen
 2026-12-03T00:47:24.486Z | HK1 | str_replace | keys: path,oldStr,newStr,replace_all | allowed
 2026-12-03T00:47:27.149Z | HK1 | str_replace | keys: path,oldStr,newStr,replace_all | allowed
 2026-12-03T00:48:08.778Z | HK1 | str_replace | keys: path,oldStr,newStr,replace_all | allowed
+2026-12-03T00:54:19.989Z | HK1 | fs_write | keys: path,text | allowed
+2026-12-03T00:54:20.051Z | HK1 | fs_write | keys: path,text | allowed
+2026-12-03T00:54:21.234Z | HK1 | str_replace | keys: path,oldStr,newStr,replace_all | allowed
+2026-12-03T00:54:21.249Z | HK1 | str_replace | keys: path,oldStr,newStr,replace_all | allowed
+2026-12-03T00:54:27.067Z | HK1 | fs_write | keys: path,text | allowed
+2026-12-03T00:55:35.110Z | HK1 | fs_append | keys: path,text | allowed
