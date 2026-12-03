@@ -55,7 +55,7 @@ What actually happened:
 - `money-and-data-survive`: rules and five references (money, field survival, address rules, property-test recipes, the repair pattern), written from the steering in general terms with synthetic examples.
 - `payment-checks`: one dependency-free script, `check-preservation.mjs`, that compares two path-to-value maps against an allowlist; its test ran 6 passed, 0 failed.
 
-The power was written and its script was run. It was not seen activating inside Kiro during the build (it is installed through the Powers panel, which the agent does not do).
+The power was written and its script was run. It was not seen activating inside Kiro during the Nov 23 to 25 build (it is installed through the Powers panel, which the agent does not do). On Dec 2, 2026 Walter imported it through the Powers panel, and Kiro loaded both of its skills through Kiro Powers in this workspace. Kiro then ran `check-preservation.mjs` on a small two-file made-up example in a temporary folder outside the repo: town and country added, PASS at exit 0; amount changed from 1250.00 to 1250.01, FAIL at exit 1 naming `IntrBkSttlmAmt` (see `docs/kiro-diary.md`, Dec 2). That is one small example, not a test of the app.
 
 ## Sub-agents
 
